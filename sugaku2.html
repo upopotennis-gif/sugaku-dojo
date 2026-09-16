@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="三角関数・指数対数・微分積分・数列・統計・ベクトルを4択10問で確かめるドリル。途中式つきの解説と学習ガイドつき。">
+<title>数学道場 数学Ⅱ・B・C</title>
+<style>
+  :root{
+    --head-font:'Zen Kaku Gothic New','Hiragino Sans',sans-serif;
+    --body-font:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;
+    --code-font:ui-monospace,'SFMono-Regular',Menlo,monospace;
+    --ai:#15707c;
+    --ai-deep:#0e4a52;
+    --yamabuki:#f08559;
+    --yamabuki-deep:#c25a33;
+    --wakatake:#3f8a4a;
+    --wakatake-bg:#e5f1e3;
+    --kobai:#c0413b;
+    --kobai-bg:#f8e5e2;
+    --bg:#f3f8f7;
+    --surface:#ffffff;
+    --surface-2:#e2efed;
+    --ink:#1b2a2c;
+    --ink-soft:#546a6c;
+    --line:#bcd6d3;
+    --shadow:rgba(20,50,54,0.12);
+    --focus:#c25a33;
+    --grid:#a9d3cf;
+    --grid-minor:#d6e9e6;
+    --marker:rgba(240,133,89,0.30);
+    --btn-ink:#2b1206;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ai:#6fcfd9;
+      --ai-deep:#b5eaef;
+      --yamabuki:#f59a73;
+      --yamabuki-deep:#ffc0a3;
+      --wakatake:#86c98f;
+      --wakatake-bg:#1d3322;
+      --kobai:#ea8f88;
+      --kobai-bg:#3b2221;
+      --bg:#0f1a1b;
+      --surface:#152325;
+      --surface-2:#1f3134;
+      --ink:#e3efee;
+      --ink-soft:#97b0b1;
+      --line:#2f4a4d;
+      --shadow:rgba(0,0,0,0.45);
+      --focus:#f59a73;
+      --grid:#2a4b4f;
+      --grid-minor:#1a2c2e;
+      --marker:rgba(245,154,115,0.28);
+      --btn-ink:#2b1206;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ai:#6fcfd9;
+    --ai-deep:#b5eaef;
+    --yamabuki:#f59a73;
+    --yamabuki-deep:#ffc0a3;
+    --wakatake:#86c98f;
+    --wakatake-bg:#1d3322;
+    --kobai:#ea8f88;
+    --kobai-bg:#3b2221;
+    --bg:#0f1a1b;
+    --surface:#152325;
+    --surface-2:#1f3134;
+    --ink:#e3efee;
+    --ink-soft:#97b0b1;
+    --line:#2f4a4d;
+    --shadow:rgba(0,0,0,0.45);
+    --focus:#f59a73;
+    --grid:#2a4b4f;
+    --grid-minor:#1a2c2e;
+    --marker:rgba(245,154,115,0.28);
+    --btn-ink:#2b1206;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body-font);
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{
+    max-width:680px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+    position:relative;
+  }
+  .stage::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+    background-size:16px 16px;
+    opacity:.22;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+    z-index:0;
+  }
+  :root:not([data-theme="light"]) .stage::before{ mix-blend-mode:screen; opacity:.10; }
+  :root[data-theme="dark"] .stage::before{ mix-blend-mode:screen; opacity:.10; }
+
+  .stage > *{ position:relative; z-index:1; }
+
+  .rod{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 auto;
+  }
+  .rod::before,.rod::after{
+    content:'';
+    flex:1;
+    height:5px;
+    border-radius:3px;
+    background:var(--ai-deep);
+  }
+  .rod .knob{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--yamabuki);
+    box-shadow:0 0 0 2px var(--surface);
+    flex:none;
+  }
+
+  header.masthead{ text-align:center; padding:6px 0 22px; }
+  header.masthead .rod{ margin-bottom:16px; }
+  h1{
+    font-family:var(--head-font);
+    font-weight:800;
+    font-size:clamp(1.6rem, 1.1rem + 3vw, 2.3rem);
+    letter-spacing:.03em;
+    margin:0 0 8px;
+    text-wrap:balance;
+  }
+  header.masthead p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:.92rem;
+    line-height:1.75;
+  }
+
+  section{ display:block; }
+  section[hidden]{ display:none !important; }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:22px 20px;
+    box-shadow:0 3px 14px var(--shadow);
+  }
+  .card + .card{ margin-top:16px; }
+
+  .steps{
+    list-style:none;
+    margin:0 0 20px;
+    padding:0;
+    display:grid;
+    gap:8px;
+    font-size:.9rem;
+    color:var(--ink-soft);
+  }
+  .steps li{ display:flex; gap:10px; align-items:baseline; }
+  .steps .num{
+    font-family:var(--head-font);
+    color:var(--yamabuki-deep);
+    font-weight:700;
+    flex:none;
+    width:1.4em;
+  }
+
+  label.field-label{
+    display:block;
+    font-weight:700;
+    margin-bottom:4px;
+    font-size:.95rem;
+  }
+  .field-hint{
+    font-size:.8rem;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+
+  .unit-group{ margin-bottom:18px; }
+  .unit-group:last-child{ margin-bottom:0; }
+  .unit-group h3{
+    font-family:var(--head-font);
+    font-size:.95rem;
+    font-weight:700;
+    color:var(--ai);
+    margin:0 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    border:1.5px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:.84rem;
+    line-height:1.4;
+    cursor:pointer;
+    font-family:var(--body-font);
+    text-align:left;
+  }
+  .chip:hover{ border-color:var(--ai); }
+  .chip.active{ background:var(--ai); color:var(--surface); border-color:var(--ai); font-weight:700; }
+
+  .selected-unit-box{
+    margin-top:18px;
+    padding:12px 14px;
+    background:var(--surface-2);
+    border-radius:8px;
+    font-size:.88rem;
+  }
+  .selected-unit-box strong{
+    font-family:var(--head-font);
+    color:var(--ai);
+  }
+
+  textarea:focus-visible, button:focus-visible, .choice:focus-visible, .chip:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:20px;
+  }
+  button.btn{
+    font-family:var(--body-font);
+    font-weight:700;
+    font-size:1.02rem;
+    padding:15px 18px;
+    border-radius:10px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ button.btn{ transition:none; } }
+  button.btn:active{ transform:translateY(1px); }
+  button.btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+  .btn-primary{
+    background:var(--yamabuki);
+    color:#2a1c04;
+    box-shadow:0 3px 0 var(--yamabuki-deep);
+  }
+  :root:not([data-theme="light"]) .btn-primary{ color:#241a02; }
+  :root[data-theme="dark"] .btn-primary{ color:#241a02; }
+  .btn-primary:hover:not(:disabled){ filter:brightness(1.04); }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ai);
+    border-color:var(--ai);
+  }
+  .btn-secondary:hover:not(:disabled){ background:var(--surface-2); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:none;
+    text-decoration:underline;
+    padding:8px;
+    font-size:.9rem;
+  }
+
+  #error-banner[hidden]{ display:none !important; }
+  #error-banner{
+    background:var(--kobai-bg);
+    border:1px solid var(--kobai);
+    color:var(--kobai);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:.88rem;
+    margin-bottom:14px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+  }
+  #error-banner button{
+    background:none; border:none; color:inherit; font-weight:700; cursor:pointer; font-size:1rem; line-height:1;
+  }
+
+  .quiz-progress{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:6px;
+    font-family:var(--head-font);
+  }
+  .quiz-progress .count{ font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .quiz-progress .score{ font-size:.85rem; color:var(--ink-soft); font-family:var(--body-font); }
+  .quiz-unit{
+    font-size:.8rem;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .passage-box{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:14px 16px;
+    margin:0 0 18px;
+  }
+  .passage-box .label{
+    font-weight:700;
+    color:var(--ai);
+    display:block;
+    margin-bottom:6px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+  .passage-box p{
+    font-family:var(--head-font);
+    font-size:.98rem;
+    line-height:1.9;
+    margin:0;
+    white-space:pre-wrap;
+  }
+  .dots{ display:flex; gap:5px; margin-bottom:18px; flex-wrap:wrap; }
+  .dots span{ width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .dots span.done-correct{ background:var(--wakatake); }
+  .dots span.done-wrong{ background:var(--kobai); }
+  .dots span.current{ background:var(--yamabuki); }
+
+  .question-text{
+    font-family:var(--head-font);
+    font-size:clamp(1.05rem, .9rem + 1vw, 1.3rem);
+    line-height:1.85;
+    margin:0 0 20px;
+    text-wrap:balance;
+  }
+
+  .choices{ display:grid; gap:10px; }
+  .choice{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    width:100%;
+    background:var(--bg);
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    font-family:var(--body-font);
+    font-size:1rem;
+    line-height:1.6;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .choice:hover:not(:disabled){ border-color:var(--ai); }
+  .choice .badge{
+    flex:none;
+    width:28px; height:28px;
+    border-radius:50%;
+    background:var(--surface-2);
+    color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.85rem;
+    font-family:var(--head-font);
+  }
+  .choice:disabled{ cursor:default; }
+  .choice.correct{ background:var(--wakatake-bg); border-color:var(--wakatake); }
+  .choice.correct .badge{ background:var(--wakatake); color:#fff; }
+  .choice.incorrect{ background:var(--kobai-bg); border-color:var(--kobai); }
+  .choice.incorrect .badge{ background:var(--kobai); color:#fff; }
+
+  .feedback{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .feedback .verdict{
+    font-family:var(--head-font);
+    font-weight:800;
+    font-size:1.15rem;
+    margin:0 0 10px;
+  }
+  .feedback .verdict.correct{ color:var(--wakatake); }
+  .feedback .verdict.incorrect{ color:var(--kobai); }
+  .feedback .explanation{ font-size:.95rem; line-height:1.8; margin:0 0 12px; }
+  .feedback .translation{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:.9rem;
+    line-height:1.8;
+  }
+  .feedback .translation .label{
+    font-weight:700;
+    color:var(--ai);
+    display:block;
+    margin-bottom:4px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+
+  .result-head{ text-align:center; padding:8px 0 22px; }
+  .stamp{
+    width:118px; height:118px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    border:3px solid var(--kobai);
+    box-shadow:inset 0 0 0 3px var(--surface), 0 3px 10px var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-5deg);
+    color:var(--kobai);
+    font-family:var(--head-font);
+  }
+  .stamp .frac{ font-size:1.7rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+  .stamp .of{ font-size:.7rem; margin-top:2px; }
+  .result-message{ font-size:.98rem; line-height:1.8; color:var(--ink-soft); max-width:32em; margin:0 auto; }
+
+  .guide-content{
+    font-size:.98rem;
+    line-height:1.95;
+  }
+  .guide-content h1,.guide-content h2,.guide-content h3{
+    font-family:var(--head-font);
+    margin:1.2em 0 .5em;
+    line-height:1.5;
+  }
+  .guide-content h1{ font-size:1.25rem; }
+  .guide-content h2{ font-size:1.12rem; }
+  .guide-content h3{ font-size:1.02rem; }
+  .guide-content p{ margin:0 0 .9em; }
+  .guide-content ul,.guide-content ol{ margin:0 0 1em; padding-left:1.4em; }
+  .guide-content li{ margin-bottom:.4em; }
+  .guide-content strong{ color:var(--ai); }
+  .guide-content code{ background:var(--surface-2); padding:.1em .3em; border-radius:4px; }
+  .thinking{ color:var(--ink-soft); }
+
+  footer{
+    text-align:center;
+    font-size:.75rem;
+    color:var(--ink-soft);
+    margin-top:34px;
+    line-height:1.7;
+  }
+
+
+/* ==== 記録機能 追加分 ==== */
+.sub-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:22px; }
+.stat-tile{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--bg); }
+.stat-tile .k{ display:block; font-size:.74rem; color:var(--ink-soft); letter-spacing:.06em; }
+.stat-tile .v{ display:block; font-size:1.5rem; font-weight:700; color:var(--ai); font-variant-numeric:tabular-nums; margin-top:2px; }
+.stat-tile .v small{ font-size:.8rem; font-weight:400; color:var(--ink-soft); margin-left:2px; }
+.stats-empty{ color:var(--ink-soft); padding:18px 0; }
+.stat-table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+.stat-table th{ text-align:left; font-size:.72rem; letter-spacing:.08em; color:var(--ink-soft); border-bottom:1px solid var(--line); padding:6px 8px; font-weight:700; }
+.stat-table td{ border-bottom:1px solid var(--line); padding:8px; vertical-align:middle; }
+.stat-table td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rate-bar{ display:block; position:relative; height:8px; border-radius:4px; background:var(--line); min-width:70px; }
+.rate-bar i{ position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--wakatake); }
+.rate-bar i.low{ background:var(--kobai); }
+.rate-bar i.mid{ background:var(--yamabuki); }
+.cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; max-width:330px; }
+.cal span{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:.74rem;
+  border-radius:6px; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+.cal span.head{ color:var(--ink-soft); font-size:.68rem; aspect-ratio:auto; padding-bottom:2px; }
+.cal span.on{ background:var(--wakatake); color:#fff; font-weight:700; }
+.cal span.today{ outline:2px solid var(--yamabuki); outline-offset:-2px; }
+.stats-section-title{ font-size:.95rem; font-weight:700; margin:26px 0 10px; color:var(--ai); }
+.wrongbox-line{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:6px; }
+.privacy-note{ font-size:.76rem; color:var(--ink-soft); margin-top:26px; line-height:1.7; }
+
+/* ==== 狭い画面（スマホ）の調整 ==== */
+@media (max-width:400px){
+  h1{ font-size:1.5rem; letter-spacing:.01em; }
+  .stage{ padding:20px 14px 48px; }
+  .card{ padding:18px 15px; }
+  .chip{ font-size:.82rem; padding:8px 12px; }
+  .stat-grid{ grid-template-columns:repeat(2,1fr); }
+}
+#btn-next-question{ scroll-margin-bottom:24px; }
+
+/* ==== 道場の切り替え ==== */
+nav.sister{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+nav.sister a{ font-size:.82rem; padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--ink-soft); text-decoration:none; background:var(--surface); }
+nav.sister a:hover{ border-color:var(--ai); color:var(--ai); }
+nav.sister a[aria-current]{ background:var(--ai); border-color:var(--ai); color:var(--surface); font-weight:700; }
+
+/* ==== 数学道場の装い: 方眼ノートと定規 ==== */
+.stage::before,
+:root:not([data-theme="light"]) .stage::before,
+:root[data-theme="dark"] .stage::before{
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  opacity:1; mix-blend-mode:normal;
+}
+.rod{ gap:8px; }
+.rod::before,.rod::after{
+  height:9px; border-radius:0;
+  background:
+    repeating-linear-gradient(90deg, var(--ai) 0 1px, transparent 1px 10px) left bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--ai) 0 1px, transparent 1px 50px) left bottom / 100% 9px no-repeat;
+  border-bottom:2px solid var(--ai);
+}
+.rod .knob{
+  width:12px; height:12px; border-radius:50%;
+  background:var(--surface); border:3px solid var(--yamabuki); box-shadow:none;
+}
+header.masthead h1{ font-weight:900; letter-spacing:.04em; }
+header.masthead h1 .hl{ background:linear-gradient(transparent 60%, var(--marker) 60%); padding:0 .1em; }
+.card{ border-radius:6px; border-top:4px solid var(--ai); }
+.chip{ border-radius:6px; }
+.choice{ border-radius:6px; }
+.choice .badge{ border-radius:5px; }
+.btn-primary,
+:root:not([data-theme="light"]) .btn-primary,
+:root[data-theme="dark"] .btn-primary{ color:var(--btn-ink); }
+button.btn{ border-radius:6px; }
+.dots span{ border-radius:2px; }
+.stamp{
+  border-radius:14px; transform:rotate(0); border:3px double var(--ai); color:var(--ai);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 12px 12px,
+    var(--surface);
+}
+.unit-group h3::before{ content:'§ '; color:var(--yamabuki-deep); }
+.steps .num{ color:var(--yamabuki-deep); }
+.cal span.on{ color:#fff; }
+@media (max-width:420px){
+  .guide-content .katex-display{ font-size:.9em; }
+  .question-text .katex{ font-size:1em; }
+}
+
+
+/* ==== コード欄・数式 ==== */
+.question-text{ white-space:pre-line; }
+.code-block{ font-family:var(--code-font); font-size:.9rem; line-height:1.7; background:var(--surface-2);
+  border:1px solid var(--line); border-left:4px solid var(--ai); border-radius:8px; padding:12px 14px;
+  margin:-6px 0 20px; overflow-x:auto; white-space:pre; tab-size:4; }
+.katex{ font-size:1.06em; }
+.choice .katex-display, .question-text .katex-display{ margin:.4em 0; }
+.guide-content .katex-display{ overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+.guide-content pre{ font-family:var(--code-font); background:var(--surface-2); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:.88rem; line-height:1.65; }
+.guide-content pre code{ background:none; padding:0; }
+/* ==== 英語道場から引き継いだ分 ==== */
+.question-text, .en-sentence, .choice .en{ font-family:'Source Serif 4',var(--head-font); }
+.question-text{ font-weight:500; letter-spacing:.005em; }
+.choice .en{ font-size:1.05rem; }
+.speak-box{ border-left:3px solid var(--yamabuki); padding:4px 0 4px 12px; margin:0 0 14px; }
+.en-sentence{ font-size:1.08rem; line-height:1.7; margin:0 0 8px; }
+.speak-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.speak-btn{ font:inherit; font-size:.84rem; padding:6px 14px; border-radius:999px; cursor:pointer;
+  border:1.5px solid var(--line); background:var(--surface); color:var(--ink); }
+.speak-btn:hover{ border-color:var(--ai); color:var(--ai); }
+.word-table td.w span[lang="en"]{ font-family:'Source Serif 4',var(--head-font); font-size:1.05rem; }
+.speak-mini{ font:inherit; font-size:.72rem; padding:1px 6px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); vertical-align:middle; }
+.speak-mini[aria-pressed="true"]{ border-color:var(--ai); }
+.speak-btn[aria-pressed="true"]{ background:var(--ai); color:var(--surface); border-color:var(--ai); }
+nav.sister{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+nav.sister a{ font-size:.82rem; padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--ink-soft); text-decoration:none; background:var(--surface); }
+nav.sister a:hover{ border-color:var(--ai); color:var(--ai); }
+nav.sister a[aria-current]{ background:var(--ai); border-color:var(--ai); color:var(--surface); font-weight:700; }
+.q-prompt{ font-size:.84rem; color:var(--ink-soft); margin:0 0 8px; }
+.question-text .bosen, .translation .bosen{ text-decoration:underline; text-decoration-thickness:2px;
+  text-underline-offset:.3em; text-decoration-color:var(--yamabuki); font-weight:700; }
+.question-text.big{ font-size:clamp(1.6rem, 1.2rem + 2vw, 2.1rem); text-align:center; letter-spacing:.08em; }
+.q-source{ font-size:.8rem; color:var(--ink-soft); text-align:right; margin:-12px 0 18px; }
+.feedback .word-head{ font-family:var(--head-font); font-weight:700; color:var(--ai); margin:0 0 6px; }
+.feedback .explanation{ white-space:pre-line; }
+.feedback .meta-note{ font-size:.76rem; color:var(--ink-soft); margin:10px 0 0; }
+.range-box{ margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
+.range-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.range-row input{ width:5.2em; font:inherit; font-size:1rem; padding:8px 10px; border-radius:8px;
+  border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums; }
+.range-row .chip{ margin-left:4px; }
+.word-table{ width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.6; }
+.word-table th{ text-align:left; font-size:.72rem; color:var(--ink-soft); border-bottom:1px solid var(--line); padding:6px; }
+.word-table td{ border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+.word-table td.no{ color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.word-table td.w{ font-family:var(--head-font); font-weight:700; width:8.5em; }
+.word-table td.w small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.74rem; line-height:1.5; }
+.guide-content table{ border-collapse:collapse; font-size:.9rem; margin:0 0 1em; line-height:1.55; }
+.guide-content th, .guide-content td{ border:1px solid var(--line); padding:6px 8px; }
+.guide-content th{ background:var(--surface-2); }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+</head>
+<body>
+
+<div class="stage">
+  <header class="masthead">
+    <div class="rod"><span class="knob"></span><span class="knob"></span></div>
+    <h1>数学道場 <span class="hl">数学Ⅱ・B・C</span></h1>
+    <p>式と証明から微分・積分、数列・統計的な推測・ベクトルまで、9単元を4択10問で確かめます。答えるとすぐに途中式つきの解説が出ます。紙と鉛筆を用意して解きましょう。アカウント登録は不要です。</p>
+    <div class="rod" style="margin-top:16px"><span class="knob"></span><span class="knob"></span></div>
+  </header>
+
+  <nav class="sister" aria-label="道場の切り替え"><a href="./">数学Ⅰ・A</a><a href="sugaku2.html" aria-current="page">数学Ⅱ・B・C</a></nav>
+
+  <div id="error-banner" hidden>
+    <span id="error-text"></span>
+    <button type="button" id="error-close" aria-label="閉じる">×</button>
+  </div>
+
+  <main id="app">
+
+    <section id="view-setup">
+      <div class="card">
+        <ol class="steps">
+          <li><span class="num">一</span>単元を選ぶ（先に「学習ガイド」で公式と例題を読むのがおすすめ）</li>
+          <li><span class="num">二</span>「クイズを始める」を押して4択に挑戦</li>
+        </ol>
+
+        <div id="unit-groups"></div>
+
+        
+
+        <div class="selected-unit-box" id="selected-unit-box" hidden>
+          選択中: <strong id="selected-unit-label"></strong>
+          <span id="selected-unit-count" style="color:var(--ink-soft)"></span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-make-quiz" disabled>クイズを始める</button>
+          <button type="button" class="btn btn-secondary" id="btn-view-guide" disabled>学習ガイドを見る</button>
+        </div>
+
+        <div class="sub-actions">
+          <button type="button" class="btn btn-secondary" id="btn-wrongbox">苦手ボックスから10問</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats">これまでの記録</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" hidden>
+      <div class="card">
+        <div class="quiz-progress">
+          <span class="count" id="quiz-count">問 1 / 10</span>
+          <span class="score" id="quiz-score">正解 0</span>
+        </div>
+        <p class="quiz-unit" id="quiz-unit"></p>
+        <div class="dots" id="quiz-dots"></div>
+        <p class="q-prompt" id="quiz-prompt" hidden></p>
+        <p class="question-text" id="quiz-question"></p>
+        <pre class="code-block" id="quiz-code" hidden></pre>
+        <p class="q-source" id="quiz-source" hidden></p>
+        <div class="choices" id="quiz-choices"></div>
+
+        <div class="feedback" id="quiz-feedback" hidden>
+          <p class="verdict" id="feedback-verdict"></p>
+          <p class="word-head" id="feedback-head" hidden></p>
+          <div class="speak-box" id="feedback-speak" hidden>
+            <p class="en-sentence" lang="en" id="feedback-sentence"></p>
+            <div class="speak-row">
+              <button type="button" class="speak-btn" id="btn-speak" aria-label="英文を読み上げる">🔊 聞く</button>
+              <button type="button" class="speak-btn" id="btn-speak-slow" aria-label="英文をゆっくり読み上げる">🐢 ゆっくり</button>
+            </div>
+          </div>
+          <p class="explanation" id="feedback-explanation"></p>
+          <div class="translation" id="feedback-translation" hidden>
+            <span class="label">和訳</span>
+            <span id="feedback-translation-text"></span>
+          </div>
+          <p class="meta-note" id="feedback-meta" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-next-question" hidden>次の問題へ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-result" hidden>
+      <div class="card">
+        <div class="result-head">
+          <div class="stamp"><span class="frac" id="result-frac">0/10</span><span class="of">正解</span></div>
+          <p class="result-message" id="result-message"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-wrong-only" hidden>間違えた問題だけもう一度</button>
+          <button type="button" class="btn btn-secondary" id="btn-retry-quiz">同じ問題にもう一度挑戦</button>
+          <button type="button" class="btn btn-secondary" id="btn-new-quiz">違う10問に挑戦する</button>
+          <button type="button" class="btn btn-secondary" id="btn-guide-from-result">学習ガイドを見る</button>
+          <button type="button" class="btn btn-ghost" id="btn-change-unit">別の単元を選ぶ</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats-from-result">記録を見る</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-stats" hidden>
+      <div class="card">
+        <h2 class="card-title">これまでの記録</h2>
+        <div id="stats-body"></div>
+        <p class="privacy-note">
+          記録はこの端末のブラウザの中だけに保存されます。先生や他の人に送られることはありません。
+          ブラウザの履歴やサイトデータを消すと記録も消えます。
+        </p>
+        <div class="actions" style="margin-top:18px">
+          <button type="button" class="btn btn-secondary" id="btn-stats-back">単元選択に戻る</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats-reset">記録を消す</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-guide" hidden>
+      <div class="card">
+        <div class="guide-content" id="guide-content"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-guide-quiz">この範囲でクイズを始める</button>
+          <button type="button" class="btn btn-secondary" id="btn-guide-back">単元選択に戻る</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>数学道場 数学Ⅱ・B・C<br>問題・解説はすべて独自に作成しています（市販教材・入試問題からの転載はありません）。<br>試作版です。問題や解説の誤りに気づいたら、先生に知らせてください。</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var CONFIG = {"storeKey":"sugaku2BC.v1","unitWord":"単元","lowScoreMessage":"まずは学習ガイドで公式と例題を確認してから、途中式を書きながらもう一度挑戦してみましょう。","maxNo":0};
+  var UNITS = [{"chapter":"数学Ⅱ","items":[{"id":"shiki2","label":"式と証明・複素数","hint":"二項定理・恒等式・相加相乗平均・複素数・解と係数の関係・剰余の定理・因数定理"},{"id":"hoteishiki","label":"図形と方程式","hint":"点と直線の距離・円の方程式・円と直線・軌跡・不等式の表す領域"},{"id":"sankaku","label":"三角関数","hint":"弧度法・グラフの周期・加法定理・2倍角・合成・方程式と不等式"},{"id":"shisu","label":"指数・対数関数","hint":"指数法則・対数の計算・底の変換・大小比較・方程式と不等式・常用対数と桁数"},{"id":"bibun","label":"微分法","hint":"微分係数・導関数・接線・増減と極値・最大最小・方程式の実数解の個数"},{"id":"sekibun","label":"積分法","hint":"不定積分・定積分・面積（放物線と直線、1/6公式を含む）・定積分で表された関数"}]},{"chapter":"数学B","items":[{"id":"suretsu","label":"数列","hint":"等差・等比数列・Σ計算・階差数列・漸化式・数学的帰納法"},{"id":"tokei","label":"統計的な推測","hint":"確率変数の期待値と分散・二項分布・正規分布（標準化、数表の値は問題文で与える）・標本平均・推定・仮説検定"}]},{"chapter":"数学C","items":[{"id":"vector","label":"ベクトル","hint":"成分・内積・なす角・位置ベクトル・内分点・平面と空間のベクトル"}]}];
+  var POOL = [{"g":"shiki2","q":"$(2x-1)^5$ の展開式における $x^3$ の係数を求めよ。","c":["$80$","$-80$","$10$","$40$"],"a":0,"e":"一般項は ${}_5\\mathrm{C}_r(2x)^{5-r}(-1)^r$。$x^3$ は $r=2$ で ${}_5\\mathrm{C}_2\\cdot2^3\\cdot(-1)^2=80$。$-80$ は $(-1)^2$ の符号ミス、$10$ は $2^3$ の掛け忘れ、$40$ は $2$ の指数を $2$ にした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"$\\dfrac{3+i}{1-i}$ を $a+bi$（$a,\\,b$ は実数）の形で表せ。","c":["$1+2i$","$2+2i$","$2+4i$","$2-i$"],"a":0,"e":"分母の共役な複素数 $1+i$ を分母・分子に掛けると、分母は $(1-i)(1+i)=2$ となり $\\dfrac{(3+i)(1+i)}{2}=\\dfrac{2+4i}{2}=1+2i$。$2+2i$ は $i^2=1$ とした誤り、$2+4i$ は分母 $2$ で割り忘れ、$2-i$ は分子に $1-i$ を掛けた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"等式 $x^2+5x+1=a(x+1)^2+b(x+1)+c$ が $x$ についての恒等式となるような定数 $a,\\,b,\\,c$ の組 $(a,\\,b,\\,c)$ を求めよ。","c":["$(1,\\,3,\\,-3)$","$(1,\\,7,\\,7)$","$(1,\\,3,\\,3)$","$(1,\\,3,\\,-4)$"],"a":0,"e":"$x+1=t$ とおくと $x=t-1$ で、左辺 $=(t-1)^2+5(t-1)+1=t^2+3t-3$。$(1,7,7)$ は $x=t+1$ と逆に置いた誤り、$(1,3,3)$ は定数の符号ミス、$(1,3,-4)$ は最後の $+1$ の足し忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"整式 $P(x)=x^3-2x^2+4x-5$ を $x+2$ で割ったときの余りを求めよ。","c":["$-29$","$3$","$-13$","$-24$"],"a":0,"e":"剰余の定理より余りは $P(-2)=-8-8-8-5=-29$。$3$ は $P(2)$ を計算した誤り、$-13$ は $(-2)^2=-4$ とした誤り、$-24$ は定数項 $-5$ の足し忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"$x>0$ のとき、$2x+\\dfrac{8}{x}$ の最小値を求めよ。","c":["$8$","$4$","$32$","$10$"],"a":0,"e":"相加平均と相乗平均の関係より $2x+\\dfrac{8}{x}\\ge2\\sqrt{2x\\cdot\\dfrac{8}{x}}=8$。等号は $x=2$ のとき。$4$ は係数 $2$ の掛け忘れ、$32$ は $\\sqrt{\\ }$ の付け忘れ、$10$ は $x=1$ を代入しただけの値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"整式 $x^3+ax^2+x-6$ が $x-2$ で割り切れるとき、定数 $a$ の値を求めよ。","c":["$-1$","$4$","$1$","$-2$"],"a":0,"e":"因数定理より $P(2)=8+4a+2-6=4a+4=0$ なので $a=-1$。$4$ は $P(-2)=0$ として解いた誤り、$1$ は移項の符号ミス、$-2$ は $2^2$ を $2$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"2次方程式 $2x^2-6x+3=0$ の2つの解を $\\alpha,\\,\\beta$ とするとき、$\\alpha^2+\\beta^2$ の値を求めよ。","c":["$6$","$\\dfrac{15}{2}$","$12$","$3$"],"a":0,"e":"$\\alpha+\\beta=3,\\ \\alpha\\beta=\\dfrac{3}{2}$ より $\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta=9-3=6$。$\\dfrac{15}{2}$ は $2\\alpha\\beta$ の $2$ の掛け忘れ、$12$ は $+2\\alpha\\beta$ とした符号ミス、$3$ は $\\alpha\\beta=3$ と $2$ で割り忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"2次方程式 $x^2+2kx+k+6=0$ が異なる2つの虚数解をもつような定数 $k$ の値の範囲を求めよ。","c":["$-2<k<3$","$k<-2,\\ 3<k$","$-3<k<2$","$-2\\le k\\le3$"],"a":0,"e":"$\\dfrac{D}{4}=k^2-(k+6)=(k+2)(k-3)<0$ より $-2<k<3$。$k<-2,\\ 3<k$ は不等号の向きの誤り、$-3<k<2$ は因数分解の符号ミス、$-2\\le k\\le3$ は重解（$D=0$）を含めた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shiki2","q":"$\\left(x^2-\\dfrac{2}{x}\\right)^6$ の展開式における $x^3$ の係数を求めよ。","c":["$-160$","$160$","$-40$","$240$"],"a":0,"e":"一般項は ${}_6\\mathrm{C}_r(-2)^rx^{12-3r}$。$12-3r=3$ より $r=3$ で ${}_6\\mathrm{C}_3(-2)^3=-160$。$160$ は符号ミス、$-40$ は $(-2)^3$ を $-2$ とした誤り、$240$ は $r=4$ の定数項の係数と取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"整式 $P(x)$ を $x-1$ で割ると余りは $5$、$x+3$ で割ると余りは $-3$ である。$P(x)$ を $(x-1)(x+3)$ で割ったときの余りを求めよ。","c":["$2x+3$","$3x+2$","$-4x+9$","$\\dfrac{1}{2}x+\\dfrac{9}{2}$"],"a":0,"e":"余りを $ax+b$ とすると $P(1)=a+b=5,\\ P(-3)=-3a+b=-3$。これを解いて $a=2,\\ b=3$。$3x+2$ は $a,b$ の取り違え、$-4x+9$ は $P(3)=-3$ とした誤り、$\\dfrac{1}{2}x+\\dfrac{9}{2}$ は $-3a+b=3$ とした符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"$(2+i)(x+yi)=1+8i$ を満たす実数 $x,\\,y$ の組 $(x,\\,y)$ を求めよ。","c":["$(2,\\,3)$","$(-2,\\,5)$","$(3,\\,2)$","$\\left(\\dfrac{10}{3},\\,5\\right)$"],"a":0,"e":"左辺 $=(2x-y)+(x+2y)i$ より $2x-y=1,\\ x+2y=8$。解いて $(2,3)$。$(-2,5)$ は $i^2=1$ として $2x+y=1$ とした誤り、$(3,2)$ は $x,y$ の取り違え、$\\left(\\dfrac{10}{3},5\\right)$ は $(2+i)(2-i)=3$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"2次方程式 $x^2-4x+7=0$ の2つの解を $\\alpha,\\,\\beta$ とするとき、$\\alpha+1,\\ \\beta+1$ を解とする2次方程式を1つ求めよ。","c":["$x^2-6x+12=0$","$x^2+6x+12=0$","$x^2-6x+8=0$","$x^2-6x+11=0$"],"a":0,"e":"和は $(\\alpha+\\beta)+2=6$、積は $\\alpha\\beta+(\\alpha+\\beta)+1=7+4+1=12$ なので $x^2-6x+12=0$。$x^2+6x+12=0$ は和の符号ミス、定数項が $8$ のものは積を $\\alpha\\beta+1$ とした誤り、$11$ のものは最後の $+1$ の足し忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"実数 $a,\\,b,\\,c$ が $a+b+c=0$ を満たすとき、$a^3+b^3+c^3$ と常に等しい式はどれか。","c":["$3abc$","$-3abc$","$abc$","$0$"],"a":0,"e":"$c=-a-b$ を代入すると $a^3+b^3-(a+b)^3=-3ab(a+b)=3abc$。$-3abc$ は $-(a+b)=c$ の置きかえでの符号ミス。$a=b=1,\\ c=-2$ で確かめると $1+1-8=-6=3abc$ となり、$abc$ や $0$ は当てはまらない。","p":"次のうちから正しいものを選びなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"$i+i^2+i^3+\\cdots+i^{10}$ を計算せよ。ただし $i$ は虚数単位とする。","c":["$-1+i$","$-1-i$","$1+i$","$1-i$"],"a":0,"e":"$i+i^2+i^3+i^4=0$ なので、$i^1$ から $i^8$ までの和は $0$。残りは $i^9+i^{10}=i-1$。$-1-i$ は $i^9=-i$ とした誤り、$1+i$ は $i^{10}=1$ とした誤り、$1-i$ は両方を取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"方程式 $x^3=1$ の虚数解の1つを $\\omega$ とする。$\\omega$ について正しい等式を選べ。","c":["$\\omega^2+\\omega+1=0$","$\\omega^2-\\omega+1=0$","$\\omega^{10}=\\omega^2$","$\\overline{\\omega}=-\\omega$"],"a":0,"e":"$x^3-1=(x-1)(x^2+x+1)$ より $\\omega^2+\\omega+1=0$。$\\omega^2-\\omega+1=0$ は $x^3=-1$ の場合と混同した誤り。$\\omega^3=1$ より $\\omega^{10}=\\omega$ であり、共役な複素数は $\\overline{\\omega}=\\omega^2$ で $-\\omega$ ではない。","p":"次のうちから正しいものを選びなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"$\\sqrt{-3}\\times\\sqrt{-12}$ を次のように計算した。最初に誤っている行はどれか。\n①　$\\sqrt{-12}=\\sqrt{4}\\times\\sqrt{-3}=2\\sqrt{-3}$\n②　$\\sqrt{-3}\\times\\sqrt{-12}=2\\sqrt{-3}\\times\\sqrt{-3}$\n③　$2\\sqrt{-3}\\times\\sqrt{-3}=2\\sqrt{(-3)\\times(-3)}$\n④　$2\\sqrt{(-3)\\times(-3)}=2\\sqrt{9}=6$","c":["③","①","②","④"],"a":0,"e":"$a<0,\\ b<0$ のとき $\\sqrt{a}\\sqrt{b}=\\sqrt{ab}$ は成り立たない。③が誤りで、正しくは $2(\\sqrt{3}i)^2=-6$。①は $\\sqrt{4}>0$ なので正しく、②はその置きかえ、④は③の式の計算としては正しい。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shiki2","q":"$x>0$ のとき、$\\left(x+\\dfrac{1}{x}\\right)\\left(x+\\dfrac{4}{x}\\right)$ の最小値を求めよ。","c":["$9$","$8$","$7$","$10$"],"a":0,"e":"展開すると $x^2+\\dfrac{4}{x^2}+5\\ge2\\sqrt{4}+5=9$（等号は $x^2=2$）。$8$ は2つの因数それぞれに相加・相乗平均を使い $2\\cdot4$ とした誤りで、等号が同時に成り立たない。$7$ は $2\\sqrt{4}$ の $2$ の掛け忘れ、$10$ は $x=1$ の値。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"shiki2","q":"$x^5$ を $(x-1)^2$ で割ったときの余りを求めよ。","c":["$5x-4$","$4x-3$","$x$","$-4x+5$"],"a":0,"e":"$x^5=\\{(x-1)+1\\}^5$ を展開し、$(x-1)^2$ 以上の項を除くと余りは $1+5(x-1)=5x-4$。$4x-3$ は $x-1$ の係数を $4$ とした誤り、$x$ は $x^2-1$ で割った余りと混同した値、$-4x+5$ は $ax+b$ の $a,b$ の取り違え。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"shiki2","q":"等式 $\\dfrac{5x+1}{(x-1)(x+2)}=\\dfrac{a}{x-1}+\\dfrac{b}{x+2}$ が $x$ についての恒等式となるような定数 $a,\\,b$ の組 $(a,\\,b)$ を求めよ。","c":["$(2,\\,3)$","$(3,\\,2)$","$(2,\\,-3)$","$(-4,\\,9)$"],"a":0,"e":"分母を払うと $5x+1=a(x+2)+b(x-1)$。係数比較で $a+b=5,\\ 2a-b=1$ より $a=2,\\ b=3$。$(3,2)$ は $a,b$ の取り違え、$(2,-3)$ は $x=-2$ の代入での符号ミス、$(-4,9)$ は $2a+b=1$ とした符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"shiki2","q":"$a,\\,b$ を実数とする。3次方程式 $x^3+ax^2+bx+10=0$ が $1+2i$ を解にもつとき、$(a,\\,b)$ を求めよ。","c":["$(0,\\,1)$","$(4,\\,9)$","$(-4,\\,9)$","$(1,\\,0)$"],"a":0,"e":"共役な $1-2i$ も解なので、左辺は $x^2-2x+5$ で割り切れる。定数項を比べて $(x^2-2x+5)(x+2)=x^3+x+10$ より $(0,1)$。$(4,9)$ は $x^2+2x+5$ とした符号ミス、$(-4,9)$ は $x-2$ を掛けた誤り、$(1,0)$ は $a,b$ の取り違え。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"hoteishiki","q":"点 $(3,\\,-1)$ と直線 $4x+3y-4=0$ の距離を求めよ。","c":["$1$","$\\dfrac{13}{5}$","$\\dfrac{1}{5}$","$\\dfrac{5}{7}$"],"a":0,"e":"$\\dfrac{|4\\cdot3+3\\cdot(-1)-4|}{\\sqrt{4^2+3^2}}=\\dfrac{5}{5}=1$。$\\dfrac{13}{5}$ は定数項を $+4$ とした符号ミス、$\\dfrac{1}{5}$ は分母の $\\sqrt{\\ }$ を付け忘れて $25$ とした誤り、$\\dfrac{5}{7}$ は分母を $4+3$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"円 $x^2+y^2-6x+4y-3=0$ の中心と半径を求めよ。","c":["中心 $(3,\\,-2)$、半径 $4$","中心 $(-3,\\,2)$、半径 $4$","中心 $(3,\\,-2)$、半径 $16$","中心 $(3,\\,-2)$、半径 $\\sqrt{10}$"],"a":0,"e":"$(x-3)^2+(y+2)^2=3+9+4=16$ と変形でき、中心 $(3,-2)$、半径 $4$。中心 $(-3,2)$ は符号の取り違え、半径 $16$ は $\\sqrt{\\ }$ の付け忘れ、$\\sqrt{10}$ は定数 $-3$ を右辺へ移すときの符号ミス（$-3+9+4$）。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"2点 $\\mathrm{A}(1,\\,2),\\ \\mathrm{B}(5,\\,-4)$ を直径の両端とする円の方程式を求めよ。","c":["$(x-3)^2+(y+1)^2=13$","$(x-3)^2+(y+1)^2=52$","$(x-3)^2+(y+1)^2=26$","$(x+3)^2+(y-1)^2=13$"],"a":0,"e":"中心は AB の中点 $(3,-1)$、半径は $\\dfrac{1}{2}\\sqrt{4^2+6^2}=\\sqrt{13}$。$52$ は直径の2乗を用いた誤り、$26$ は $52$ を $2$ で割って半径の2乗とした誤り（正しくは $4$ で割る）、$(x+3)^2+(y-1)^2$ は中心の符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"直線 $2x-3y+1=0$ に垂直で、点 $(2,\\,1)$ を通る直線の方程式を求めよ。","c":["$3x+2y-8=0$","$2x-3y-1=0$","$3x-2y-4=0$","$2x+3y-7=0$"],"a":0,"e":"与えられた直線の傾きは $\\dfrac{2}{3}$ なので、垂直な直線の傾きは $-\\dfrac{3}{2}$。$y-1=-\\dfrac{3}{2}(x-2)$ より $3x+2y-8=0$。$2x-3y-1=0$ は平行な直線、$3x-2y-4=0$ は傾きの符号ミス、$2x+3y-7=0$ は傾きを $-\\dfrac{2}{3}$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"2点 $\\mathrm{A}(-2,\\,5),\\ \\mathrm{B}(4,\\,-1)$ に対して、線分 AB を $1:2$ に内分する点の座標を求めよ。","c":["$(0,\\,3)$","$(2,\\,1)$","$(-8,\\,11)$","$(1,\\,2)$"],"a":0,"e":"$\\left(\\dfrac{2\\cdot(-2)+1\\cdot4}{1+2},\\ \\dfrac{2\\cdot5+1\\cdot(-1)}{1+2}\\right)=(0,3)$。$(2,1)$ は $1$ と $2$ を掛ける相手を逆にした誤り、$(-8,11)$ は $1:2$ に外分する点、$(1,2)$ は中点で比を使っていない。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"円 $x^2+y^2=5$ と直線 $y=2x+k$ が接するような定数 $k$ の値を求めよ。","c":["$k=\\pm5$","$k=\\pm5\\sqrt{5}$","$k=\\pm\\sqrt{15}$","$k=\\pm\\sqrt{5}$"],"a":0,"e":"中心 $(0,0)$ と直線 $2x-y+k=0$ の距離が半径 $\\sqrt{5}$ に等しいので $\\dfrac{|k|}{\\sqrt{5}}=\\sqrt{5}$、$k=\\pm5$。$\\pm5\\sqrt{5}$ は半径を $5$ とした誤り、$\\pm\\sqrt{15}$ は分母を $\\sqrt{2+1}$ とした誤り、$\\pm\\sqrt{5}$ は分母の付け忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"連立不等式 $x^2+y^2<9,\\ y>x+1$ の表す領域に含まれる点はどれか。","c":["$(0,\\,2)$","$(2,\\,2)$","$(-1,\\,3)$","$(-2,\\,-1)$"],"a":0,"e":"$(0,2)$ は $4<9$ かつ $2>1$ で両方を満たす。$(2,2)$ は $y>x+1$ を満たさない。$(-1,3)$ は $1+9=10$ で円の外。$(-2,-1)$ は $y=x+1$ 上にあり、等号を含まない境界なので含まれない。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"2点 $\\mathrm{O}(0,\\,0),\\ \\mathrm{A}(4,\\,2)$ から等しい距離にある点 P の軌跡の方程式を求めよ。","c":["$2x+y-5=0$","$2x+y-4=0$","$2x-y-3=0$","$x+2y-4=0$"],"a":0,"e":"$\\mathrm{P}(x,y)$ とすると $x^2+y^2=(x-4)^2+(y-2)^2$。整理して $8x+4y-20=0$ より $2x+y-5=0$（OA の垂直二等分線）。$2x+y-4=0$ は $(y-2)^2$ の定数 $4$ の落とし、$2x-y-3=0$ は傾きの符号ミス、$x+2y-4=0$ は傾きを $-\\dfrac{1}{2}$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"hoteishiki","q":"円 $x^2+y^2=10$ が直線 $x-y+2=0$ から切り取る線分（弦）の長さを求めよ。","c":["$4\\sqrt{2}$","$2\\sqrt{2}$","$6$","$4\\sqrt{3}$"],"a":0,"e":"中心と直線の距離は $d=\\dfrac{2}{\\sqrt{2}}=\\sqrt{2}$。弦の半分は $\\sqrt{10-2}=2\\sqrt{2}$ なので、弦は $4\\sqrt{2}$。$2\\sqrt{2}$ は2倍し忘れ、$6$ は $d=1$（分母の $\\sqrt{\\ }$ 忘れ）とした誤り、$4\\sqrt{3}$ は $10+2$ と足した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"円 $x^2+y^2=25$ 上の点 $(3,\\,-4)$ における接線の方程式を求めよ。","c":["$3x-4y=25$","$3x+4y=25$","$3x-4y=5$","$4x+3y=25$"],"a":0,"e":"円 $x^2+y^2=r^2$ 上の点 $(x_1,y_1)$ における接線は $x_1x+y_1y=r^2$ なので $3x-4y=25$。$3x+4y=25$ は $y_1$ の符号ミス、$3x-4y=5$ は右辺を $r$ とした誤り、$4x+3y=25$ は $x_1,y_1$ の取り違え。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"点 $(2,\\,1)$ を中心とし、直線 $3x+4y+5=0$ に接する円の方程式を求めよ。","c":["$(x-2)^2+(y-1)^2=9$","$(x-2)^2+(y-1)^2=3$","$(x-2)^2+(y-1)^2=4$","$(x+2)^2+(y+1)^2=9$"],"a":0,"e":"半径は中心と直線の距離で $\\dfrac{|6+4+5|}{5}=3$。よって右辺は $9$。$3$ は半径を2乗し忘れた誤り、$4$ は定数項 $5$ を落として半径を $2$ とした誤り、$(x+2)^2+(y+1)^2$ は中心の符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"$a>0$ とする。円 $x^2+y^2=4$ と円 $(x-a)^2+y^2=1$ が異なる2点で交わるような $a$ の値の範囲を求めよ。","c":["$1<a<3$","$0<a<3$","$a>3$","$1\\le a\\le3$"],"a":0,"e":"半径は $2$ と $1$、中心間の距離は $a$。2点で交わる条件は $2-1<a<2+1$ より $1<a<3$。$0<a<3$ は内側に含まれる場合（$a<1$）を見落とした誤り、$a>3$ は離れている場合、$1\\le a\\le3$ は接する場合を含めた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"hoteishiki","q":"点 Q が円 $x^2+y^2=4$ 上を動くとき、点 $\\mathrm{A}(6,\\,0)$ と Q を結ぶ線分 AQ の中点 P の軌跡の方程式を求めよ。","c":["$(x-3)^2+y^2=1$","$(x-3)^2+y^2=4$","$(x-3)^2+y^2=2$","$(x+3)^2+y^2=1$"],"a":0,"e":"$\\mathrm{P}(x,y),\\ \\mathrm{Q}(s,t)$ とすると $s=2x-6,\\ t=2y$。$s^2+t^2=4$ に代入して $(2x-6)^2+4y^2=4$、すなわち $(x-3)^2+y^2=1$。$4$ は両辺を $4$ で割り忘れ、$2$ は $2$ で割った誤り、$(x+3)^2$ は $s=2x+6$ とした符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"$x,\\,y$ が4つの不等式 $x\\ge0,\\ y\\ge0,\\ x+2y\\le8,\\ 3x+y\\le9$ を同時に満たすとき、$x+y$ の最大値を求めよ。","c":["$5$","$4$","$7$","$3$"],"a":0,"e":"領域は4点 $(0,0),(3,0),(2,3),(0,4)$ を頂点とする四角形。$(2,3)$ は2直線の交点。各頂点で $x+y$ は $0,3,5,4$ なので最大値は $5$。$4$ や $3$ は交点を調べ忘れた値、$7$ は $x$ の最大 $3$ と $y$ の最大 $4$ を別々に足した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"方程式 $x^2+y^2+2x-4y+k=0$（$k$ は定数）について、正しい記述を選べ。","c":["$k<5$ のとき、この方程式は円を表す","$k>5$ のとき、この方程式は円を表す","この方程式が円を表すとき、中心は $(1,\\,-2)$ である","$k=0$ のとき、この方程式は半径 $5$ の円を表す"],"a":0,"e":"$(x+1)^2+(y-2)^2=5-k$ と変形できる。円を表すのは $5-k>0$ すなわち $k<5$ のとき。$k>5$ は不等号の向きの誤り、中心は $(-1,2)$ で符号が逆。$k=0$ のとき半径は $\\sqrt{5}$ で、$5$ は $\\sqrt{\\ }$ の付け忘れ。","p":"次のうちから正しいものを選びなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"2直線 $x+y-3=0,\\ 2x-y=0$ の交点と、点 $(3,\\,1)$ を通る直線の方程式を求めよ。","c":["$x+2y-5=0$","$x-2y-1=0$","$2x+y-7=0$","$7x+4y-15=0$"],"a":0,"e":"$(x+y-3)+k(2x-y)=0$ に $(3,1)$ を代入すると $1+5k=0$ で $k=-\\dfrac{1}{5}$。整理して $x+2y-5=0$（交点 $(1,2)$ も通る）。$x-2y-1=0$ は傾きの符号ミス、$2x+y-7=0$ は傾きを $-2$ とした誤り、$7x+4y-15=0$ は $k=\\dfrac{1}{5}$ とした符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"直線 $y=x+1$ に関して、点 $\\mathrm{A}(3,\\,0)$ と対称な点の座標を求めよ。","c":["$(-1,\\,4)$","$(0,\\,3)$","$(1,\\,2)$","$(1,\\,4)$"],"a":0,"e":"対称な点を $(a,b)$ とすると、中点 $\\left(\\dfrac{a+3}{2},\\dfrac{b}{2}\\right)$ が直線上にあり、傾きの積が $-1$ なので $\\dfrac{b}{a-3}=-1$。解いて $(-1,4)$。$(0,3)$ は $y=x$ に関する対称点、$(1,2)$ は A から下ろした垂線の足、$(1,4)$ は $x$ 座標の符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"hoteishiki","q":"円 $x^2+y^2-4x=0$ と直線 $y=k(x+2)$ が共有点をもつような定数 $k$ の値の範囲を求めよ。","c":["$-\\dfrac{\\sqrt{3}}{3}\\le k\\le\\dfrac{\\sqrt{3}}{3}$","$-\\dfrac{1}{3}\\le k\\le\\dfrac{1}{3}$","$-\\sqrt{3}\\le k\\le\\sqrt{3}$","$-\\dfrac{\\sqrt{3}}{3}<k<\\dfrac{\\sqrt{3}}{3}$"],"a":0,"e":"円は中心 $(2,0)$、半径 $2$。直線 $kx-y+2k=0$ との距離が $2$ 以下なので $\\dfrac{|4k|}{\\sqrt{k^2+1}}\\le2$。両辺を2乗して $k^2\\le\\dfrac{1}{3}$。$\\pm\\dfrac{1}{3}$ は $\\sqrt{\\ }$ の付け忘れ、$\\pm\\sqrt{3}$ は逆数との取り違え、等号なしは接する場合を落とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"hoteishiki","q":"2点 $\\mathrm{A}(0,\\,0),\\ \\mathrm{B}(3,\\,0)$ に対して、$\\mathrm{AP}:\\mathrm{BP}=2:1$ を満たす点 P の軌跡の方程式を求めよ。","c":["$(x-4)^2+y^2=4$","$(x+1)^2+y^2=4$","$(x-6)^2+y^2=18$","$(x-4)^2+y^2=28$"],"a":0,"e":"$\\mathrm{AP}=2\\mathrm{BP}$ の両辺を2乗して $x^2+y^2=4\\{(x-3)^2+y^2\\}$。整理すると $x^2+y^2-8x+12=0$ より $(x-4)^2+y^2=4$。$(x+1)^2$ は比を $1:2$ と逆にした誤り、$(x-6)^2+y^2=18$ は $2$ を2乗し忘れた誤り、$28$ は定数 $12$ の符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"hoteishiki","q":"不等式 $(x-y)(x+y-2)<0$ の表す領域に含まれる点はどれか。","c":["$(0,\\,3)$","$(2,\\,1)$","$(0,\\,1)$","$(3,\\,0)$"],"a":0,"e":"$x-y$ と $x+y-2$ が異符号になる点を選ぶ。$(0,3)$ は $-3$ と $1$ で積が負。$(2,1)$ は $1\\cdot1$、$(3,0)$ は $3\\cdot1$ で正。$(0,1)$ は $(-1)\\cdot(-1)=1$ で、どちらも負のため積は正になり、含まれない。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sankaku","q":"$150^\\circ$ を弧度法で表せ。","c":["$\\dfrac{5}{6}\\pi$","$\\dfrac{5}{12}\\pi$","$\\dfrac{6}{5}\\pi$","$\\dfrac{7}{6}\\pi$"],"a":0,"e":"$180^\\circ=\\pi$ なので $150^\\circ=150\\times\\dfrac{\\pi}{180}=\\dfrac{5}{6}\\pi$。$\\dfrac{5}{12}\\pi$ は $360$ で割った誤り、$\\dfrac{6}{5}\\pi$ は分数を逆にした誤り、$\\dfrac{7}{6}\\pi$ は $\\pi+\\dfrac{\\pi}{6}$ と $\\pi-\\dfrac{\\pi}{6}$ を取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"半径 $6$、中心角 $\\dfrac{2}{3}\\pi$ の扇形の面積を求めよ。","c":["$12\\pi$","$24\\pi$","$2\\pi$","$4\\pi$"],"a":0,"e":"扇形の面積は $\\dfrac{1}{2}r^2\\theta=\\dfrac{1}{2}\\cdot36\\cdot\\dfrac{2}{3}\\pi=12\\pi$。$24\\pi$ は $\\dfrac{1}{2}$ の掛け忘れ、$2\\pi$ は $r^2$ を $r$ とした誤り、$4\\pi$ は弧の長さ $r\\theta$ と取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"$\\tan\\dfrac{5}{6}\\pi$ の値を求めよ。","c":["$-\\dfrac{\\sqrt{3}}{3}$","$\\dfrac{\\sqrt{3}}{3}$","$-\\sqrt{3}$","$\\sqrt{3}$"],"a":0,"e":"$\\dfrac{5}{6}\\pi$ は第2象限の角で $\\tan$ は負。$\\tan\\dfrac{5}{6}\\pi=-\\tan\\dfrac{\\pi}{6}=-\\dfrac{\\sqrt{3}}{3}$。$\\dfrac{\\sqrt{3}}{3}$ は符号の見落とし、$-\\sqrt{3}$ は $\\tan\\dfrac{\\pi}{3}$ の値と取り違えた誤り、$\\sqrt{3}$ は両方の誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"関数 $y=3\\sin\\left(2\\theta-\\dfrac{\\pi}{3}\\right)$ の正の周期のうち最小のものを求めよ。","c":["$\\pi$","$2\\pi$","$4\\pi$","$\\dfrac{\\pi}{2}$"],"a":0,"e":"$y=\\sin k\\theta$ の周期は $\\dfrac{2\\pi}{k}$。ここでは $k=2$ なので周期は $\\pi$。振幅 $3$ や平行移動 $\\dfrac{\\pi}{3}$ は周期に影響しない。$2\\pi$ は $\\sin\\theta$ のまま、$4\\pi$ は $2\\pi$ に $2$ を掛けた誤り、$\\dfrac{\\pi}{2}$ は $\\pi$ を $2$ で割った誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"$\\cos105^\\circ$ の値を求めよ。","c":["$\\dfrac{\\sqrt{2}-\\sqrt{6}}{4}$","$\\dfrac{\\sqrt{2}+\\sqrt{6}}{4}$","$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$","$\\dfrac{-\\sqrt{2}-\\sqrt{6}}{4}$"],"a":0,"e":"$\\cos(60^\\circ+45^\\circ)=\\cos60^\\circ\\cos45^\\circ-\\sin60^\\circ\\sin45^\\circ=\\dfrac{\\sqrt{2}}{4}-\\dfrac{\\sqrt{6}}{4}$。$\\dfrac{\\sqrt{2}+\\sqrt{6}}{4}$ は加法定理の符号を $+$ にした誤り、$\\dfrac{\\sqrt{6}-\\sqrt{2}}{4}$ は引く順の取り違え、$\\dfrac{-\\sqrt{2}-\\sqrt{6}}{4}$ は $\\cos60^\\circ$ の符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"$\\dfrac{\\pi}{2}<\\alpha<\\pi$ で $\\sin\\alpha=\\dfrac{3}{5}$ のとき、$\\sin2\\alpha$ の値を求めよ。","c":["$-\\dfrac{24}{25}$","$\\dfrac{24}{25}$","$\\dfrac{7}{25}$","$-\\dfrac{12}{25}$"],"a":0,"e":"$\\alpha$ は第2象限なので $\\cos\\alpha=-\\dfrac{4}{5}$。$\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha=2\\cdot\\dfrac{3}{5}\\cdot\\left(-\\dfrac{4}{5}\\right)=-\\dfrac{24}{25}$。$\\dfrac{24}{25}$ は $\\cos\\alpha$ の符号ミス、$\\dfrac{7}{25}$ は $\\cos2\\alpha$ と取り違えた値、$-\\dfrac{12}{25}$ は $2$ の掛け忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、方程式 $2\\cos\\theta+1=0$ を解け。","c":["$\\theta=\\dfrac{2}{3}\\pi,\\ \\dfrac{4}{3}\\pi$","$\\theta=\\dfrac{\\pi}{3},\\ \\dfrac{5}{3}\\pi$","$\\theta=\\dfrac{5}{6}\\pi,\\ \\dfrac{7}{6}\\pi$","$\\theta=\\dfrac{7}{6}\\pi,\\ \\dfrac{11}{6}\\pi$"],"a":0,"e":"$\\cos\\theta=-\\dfrac{1}{2}$ より、単位円で $x$ 座標が $-\\dfrac{1}{2}$ の点を考えて $\\theta=\\dfrac{2}{3}\\pi,\\dfrac{4}{3}\\pi$。$\\dfrac{\\pi}{3},\\dfrac{5}{3}\\pi$ は $\\cos\\theta=\\dfrac{1}{2}$ の解（符号ミス）、$\\dfrac{5}{6}\\pi,\\dfrac{7}{6}\\pi$ は $-\\dfrac{\\sqrt{3}}{2}$ と値を取り違えた誤り、$\\dfrac{7}{6}\\pi,\\dfrac{11}{6}\\pi$ は $\\sin\\theta=-\\dfrac{1}{2}$ の解。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"$0<\\theta<\\dfrac{\\pi}{2}$ で $\\tan\\theta=2$ のとき、$\\cos\\theta$ の値を求めよ。","c":["$\\dfrac{\\sqrt{5}}{5}$","$\\dfrac{2\\sqrt{5}}{5}$","$\\dfrac{1}{5}$","$\\dfrac{\\sqrt{3}}{3}$"],"a":0,"e":"$1+\\tan^2\\theta=\\dfrac{1}{\\cos^2\\theta}$ より $\\cos^2\\theta=\\dfrac{1}{5}$。$\\cos\\theta>0$ なので $\\cos\\theta=\\dfrac{\\sqrt{5}}{5}$。$\\dfrac{2\\sqrt{5}}{5}$ は $\\sin\\theta$ の値、$\\dfrac{1}{5}$ は $\\sqrt{\\ }$ の付け忘れ、$\\dfrac{\\sqrt{3}}{3}$ は $\\tan^2\\theta$ を $2$ として $1+2=3$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sankaku","q":"$\\sin\\theta+\\sqrt{3}\\cos\\theta$ を $r\\sin(\\theta+\\alpha)$（$r>0,\\ -\\pi<\\alpha\\le\\pi$）の形に表せ。","c":["$2\\sin\\left(\\theta+\\dfrac{\\pi}{3}\\right)$","$2\\sin\\left(\\theta+\\dfrac{\\pi}{6}\\right)$","$2\\sin\\left(\\theta-\\dfrac{\\pi}{3}\\right)$","$4\\sin\\left(\\theta+\\dfrac{\\pi}{3}\\right)$"],"a":0,"e":"$r=\\sqrt{1^2+(\\sqrt{3})^2}=2$。$\\cos\\alpha=\\dfrac{1}{2},\\ \\sin\\alpha=\\dfrac{\\sqrt{3}}{2}$ より $\\alpha=\\dfrac{\\pi}{3}$。$\\dfrac{\\pi}{6}$ は $\\cos\\alpha$ と $\\sin\\alpha$ の取り違え、$-\\dfrac{\\pi}{3}$ は符号ミス、$r=4$ は $\\sqrt{\\ }$ の付け忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、方程式 $2\\sin^2\\theta+3\\cos\\theta-3=0$ を解け。","c":["$\\theta=0,\\ \\dfrac{\\pi}{3},\\ \\dfrac{5}{3}\\pi$","$\\theta=\\dfrac{\\pi}{3},\\ \\dfrac{5}{3}\\pi$","$\\theta=0,\\ \\dfrac{\\pi}{3}$","$\\theta=\\dfrac{2}{3}\\pi,\\ \\pi,\\ \\dfrac{4}{3}\\pi$"],"a":0,"e":"$\\sin^2\\theta=1-\\cos^2\\theta$ を代入すると $2\\cos^2\\theta-3\\cos\\theta+1=0$、$(2\\cos\\theta-1)(\\cos\\theta-1)=0$。$\\cos\\theta=\\dfrac{1}{2},1$ より $\\theta=0,\\dfrac{\\pi}{3},\\dfrac{5}{3}\\pi$。$0$ の抜けや $\\dfrac{5}{3}\\pi$ の抜けは解の落とし、$\\dfrac{2}{3}\\pi,\\pi,\\dfrac{4}{3}\\pi$ は符号ミスで $\\cos\\theta=-\\dfrac{1}{2},-1$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、不等式 $2\\sin\\theta<-1$ を解け。","c":["$\\dfrac{7}{6}\\pi<\\theta<\\dfrac{11}{6}\\pi$","$\\dfrac{\\pi}{6}<\\theta<\\dfrac{5}{6}\\pi$","$\\dfrac{4}{3}\\pi<\\theta<\\dfrac{5}{3}\\pi$","$\\dfrac{2}{3}\\pi<\\theta<\\dfrac{4}{3}\\pi$"],"a":0,"e":"$\\sin\\theta<-\\dfrac{1}{2}$ で、単位円の $y$ 座標が $-\\dfrac{1}{2}$ より小さい部分なので $\\dfrac{7}{6}\\pi<\\theta<\\dfrac{11}{6}\\pi$。$\\dfrac{\\pi}{6}<\\theta<\\dfrac{5}{6}\\pi$ は $\\sin\\theta>\\dfrac{1}{2}$ の解、$\\dfrac{4}{3}\\pi$ からの範囲は $-\\dfrac{\\sqrt{3}}{2}$ との取り違え、$\\dfrac{2}{3}\\pi$ からの範囲は $\\cos\\theta<-\\dfrac{1}{2}$ の解。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"$\\alpha,\\,\\beta$ は鋭角で、$\\tan\\alpha=2,\\ \\tan\\beta=3$ である。$\\tan(\\alpha-\\beta)$ の値を求めよ。","c":["$-\\dfrac{1}{7}$","$\\dfrac{1}{7}$","$\\dfrac{1}{5}$","$-\\dfrac{1}{5}$"],"a":0,"e":"$\\tan(\\alpha-\\beta)=\\dfrac{\\tan\\alpha-\\tan\\beta}{1+\\tan\\alpha\\tan\\beta}=\\dfrac{2-3}{1+6}=-\\dfrac{1}{7}$。$\\dfrac{1}{7}$ は分子を $3-2$ とした誤り、$\\dfrac{1}{5}$ は分母を $1-6$ とした（和の公式と混同）誤り、$-\\dfrac{1}{5}$ は分母を $6-1$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"関数 $y=2\\sin\\dfrac{\\theta}{2}$ について、正しい記述を選べ。","c":["正の周期のうち最小のものは $4\\pi$ である","正の周期のうち最小のものは $\\pi$ である","最大値は $1$ である","$\\theta=\\pi$ のとき $y=0$ である"],"a":0,"e":"$\\sin\\dfrac{\\theta}{2}$ の周期は $2\\pi\\div\\dfrac{1}{2}=4\\pi$ なので正しい。周期 $\\pi$ は $2\\pi$ に $\\dfrac{1}{2}$ を掛けた誤り。最大値は振幅の $2$。$\\theta=\\pi$ では $y=2\\sin\\dfrac{\\pi}{2}=2$ で、$0$ ではない。","p":"次のうちから正しいものを選びなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"関数 $y=\\sin\\left(2\\theta-\\dfrac{\\pi}{2}\\right)$ のグラフは、$y=\\sin2\\theta$ のグラフを $\\theta$ 軸方向にどれだけ平行移動したものか。","c":["$\\dfrac{\\pi}{4}$","$\\dfrac{\\pi}{2}$","$-\\dfrac{\\pi}{4}$","$-\\dfrac{\\pi}{2}$"],"a":0,"e":"$\\sin\\left(2\\theta-\\dfrac{\\pi}{2}\\right)=\\sin2\\left(\\theta-\\dfrac{\\pi}{4}\\right)$ と、$\\theta$ の係数 $2$ でくくると移動量が $\\dfrac{\\pi}{4}$ と分かる。$\\dfrac{\\pi}{2}$ はくくらずに読んだ誤り、$-\\dfrac{\\pi}{4}$ と $-\\dfrac{\\pi}{2}$ は移動の向きの取り違え。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"$\\cos^2\\dfrac{\\pi}{8}$ の値を求めよ。","c":["$\\dfrac{2+\\sqrt{2}}{4}$","$\\dfrac{2-\\sqrt{2}}{4}$","$\\dfrac{2+\\sqrt{2}}{2}$","$\\dfrac{1+\\sqrt{2}}{4}$"],"a":0,"e":"半角の公式 $\\cos^2\\dfrac{\\alpha}{2}=\\dfrac{1+\\cos\\alpha}{2}$ で $\\alpha=\\dfrac{\\pi}{4}$ として $\\dfrac{1+\\frac{\\sqrt{2}}{2}}{2}=\\dfrac{2+\\sqrt{2}}{4}$。$\\dfrac{2-\\sqrt{2}}{4}$ は $\\sin^2$ の公式との混同、$\\dfrac{2+\\sqrt{2}}{2}$ は $2$ で割り忘れ、$\\dfrac{1+\\sqrt{2}}{4}$ は分母を払うとき $1$ に $2$ を掛け忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、方程式 $\\sin2\\theta=\\sin\\theta$ を次のように解いた。最初に誤っている行はどれか。\n①　$2\\sin\\theta\\cos\\theta=\\sin\\theta$\n②　両辺を $\\sin\\theta$ で割って $2\\cos\\theta=1$\n③　よって $\\cos\\theta=\\dfrac{1}{2}$\n④　$0\\le\\theta<2\\pi$ より $\\theta=\\dfrac{\\pi}{3},\\ \\dfrac{5}{3}\\pi$","c":["②","①","③","④"],"a":0,"e":"$\\sin\\theta=0$ のときは両辺を $\\sin\\theta$ で割れないため、②が誤り。正しくは $\\sin\\theta(2\\cos\\theta-1)=0$ として $\\theta=0,\\dfrac{\\pi}{3},\\pi,\\dfrac{5}{3}\\pi$ の4個。①は2倍角の公式で正しく、③・④は②を受けた計算としては正しい。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sankaku","q":"$0\\le\\theta\\le\\pi$ のとき、関数 $y=\\sin\\theta-\\cos\\theta$ の最大値と最小値を求めよ。","c":["最大値 $\\sqrt{2}$、最小値 $-1$","最大値 $\\sqrt{2}$、最小値 $-\\sqrt{2}$","最大値 $2$、最小値 $-1$","最大値 $1$、最小値 $-1$"],"a":0,"e":"$y=\\sqrt{2}\\sin\\left(\\theta-\\dfrac{\\pi}{4}\\right)$。$-\\dfrac{\\pi}{4}\\le\\theta-\\dfrac{\\pi}{4}\\le\\dfrac{3}{4}\\pi$ より $\\sin$ は $-\\dfrac{\\sqrt{2}}{2}$ 以上 $1$ 以下で、最大値 $\\sqrt{2}$、最小値 $-1$。$-\\sqrt{2}$ は範囲の見落とし、$2$ は $r=\\sqrt{2}$ の $\\sqrt{\\ }$ 忘れ、$1$ は両端の値だけを比べた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、方程式 $\\sin\\theta+\\cos\\theta=1$ を解け。","c":["$\\theta=0,\\ \\dfrac{\\pi}{2}$","$\\theta=\\dfrac{\\pi}{4},\\ \\dfrac{3}{4}\\pi$","$\\theta=\\dfrac{\\pi}{2},\\ \\pi$","$\\theta=\\pi,\\ \\dfrac{3}{2}\\pi$"],"a":0,"e":"$\\sqrt{2}\\sin\\left(\\theta+\\dfrac{\\pi}{4}\\right)=1$。$\\dfrac{\\pi}{4}\\le\\theta+\\dfrac{\\pi}{4}<\\dfrac{9}{4}\\pi$ で $\\theta+\\dfrac{\\pi}{4}=\\dfrac{\\pi}{4},\\dfrac{3}{4}\\pi$ より $\\theta=0,\\dfrac{\\pi}{2}$。$\\dfrac{\\pi}{4},\\dfrac{3}{4}\\pi$ は $\\dfrac{\\pi}{4}$ の引き忘れ、$\\dfrac{\\pi}{2},\\pi$ は $\\sin\\left(\\theta-\\dfrac{\\pi}{4}\\right)$ とした符号ミス、$\\pi,\\dfrac{3}{2}\\pi$ は右辺を $-\\dfrac{1}{\\sqrt{2}}$ と符号を誤った答え。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、関数 $y=\\cos2\\theta+2\\sin\\theta$ の最大値を求めよ。","c":["$\\dfrac{3}{2}$","$3$","$1$","$\\dfrac{5}{4}$"],"a":0,"e":"$\\sin\\theta=s$ とおくと $y=1-2s^2+2s=-2\\left(s-\\dfrac{1}{2}\\right)^2+\\dfrac{3}{2}$（$-1\\le s\\le1$）。$s=\\dfrac{1}{2}$ で最大値 $\\dfrac{3}{2}$。$3$ は $\\cos2\\theta$ と $2\\sin\\theta$ の最大を別々に足した誤り、$1$ は $s=1$ での値、$\\dfrac{5}{4}$ は平方完成で $2$ を掛け忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sankaku","q":"$0\\le\\theta<2\\pi$ のとき、$\\theta$ の方程式 $\\cos2\\theta=a$（$a$ は定数）の解の個数について、正しい記述を選べ。","c":["$a=\\dfrac{1}{2}$ のとき、解は4個である","$a=1$ のとき、解は1個である","$a=-1$ のとき、解は1個である","$a=0$ のとき、解は2個である"],"a":0,"e":"$0\\le2\\theta<4\\pi$ で考えるので、$\\cos x=a$ の解を2周分数える。$-1<a<1$ なら4個で、$a=\\dfrac{1}{2}$ は正しい。$a=1$ は $2\\theta=0,2\\pi$、$a=-1$ は $2\\theta=\\pi,3\\pi$ でどちらも2個。$a=0$ は4個。1周分しか数えないと個数を誤る。","p":"次のうちから正しいものを選びなさい。","m":"難易度 ★★★ 発展"},{"g":"shisu","q":"$8^{\\frac{2}{3}}\\times 4^{-\\frac{1}{2}}$ の値を求めよ。","c":["$2$","$8$","$\\frac{8}{3}$","$\\frac{1}{4}$"],"a":0,"e":"$8^{\\frac23}=(2^3)^{\\frac23}=2^2$、$4^{-\\frac12}=(2^2)^{-\\frac12}=2^{-1}$ より $2^{2+(-1)}=2$。$8$ は $4^{-\\frac12}$ を $2$ とした誤り、$\\frac83$ は $8^{\\frac23}$ を $8\\times\\frac23$ とした誤り、$\\frac14$ は指数を足さずに掛けて $2^{-2}$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"正しい等式を、次のうちから1つ選べ。","c":["$\\log_2 12-\\log_2 3=2$","$\\log_2 12-\\log_2 3=\\log_2 9$","$2\\log_2 3=\\log_2 6$","$\\dfrac{\\log_2 12}{\\log_2 3}=\\log_2 4$"],"a":0,"e":"$\\log_2 12-\\log_2 3=\\log_2\\frac{12}{3}=\\log_2 4=2$ で正しい。差は真数の商になり、真数どうしの差ではない。$2\\log_2 3=\\log_2 3^2=\\log_2 9$ で、係数は真数の指数になる。$\\frac{\\log_2 12}{\\log_2 3}$ は $\\log_3 12$ で、$\\log_2 4$ ではない。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"$\\log_4 8$ の値を求めよ。","c":["$\\frac{3}{2}$","$\\frac{2}{3}$","$2$","$1$"],"a":0,"e":"底を2にそろえると $\\log_4 8=\\frac{\\log_2 8}{\\log_2 4}=\\frac32$。$\\frac23$ は分母と分子を逆にした値、$2$ は真数を底で割って $8\\div4$ とした値、$1$ は割り算を引き算にして $\\log_2 8-\\log_2 4$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"$\\log_3\\dfrac{1}{\\sqrt{27}}$ の値を求めよ。","c":["$-\\frac{3}{2}$","$\\frac{3}{2}$","$-3$","$-6$"],"a":0,"e":"$\\frac{1}{\\sqrt{27}}=(3^3)^{-\\frac12}=3^{-\\frac32}$ より値は $-\\frac32$。$\\frac32$ は逆数を表す負の符号を落とした値、$-3$ は $\\sqrt{\\ }$ を指数 $\\frac12$ に直し忘れた値、$-6$ は $\\sqrt{\\ }$ を2乗と取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"$a>0$ のとき、$\\sqrt[3]{a^2}\\div\\sqrt{a}$ を $a^r$ の形で表したものを選べ。","c":["$a^{\\frac{1}{6}}$","$a^{\\frac{7}{6}}$","$a^{\\frac{4}{3}}$","$a^{-\\frac{1}{6}}$"],"a":0,"e":"$\\sqrt[3]{a^2}=a^{\\frac23}$、$\\sqrt{a}=a^{\\frac12}$ で、割り算は指数の引き算なので $a^{\\frac23-\\frac12}=a^{\\frac16}$。$a^{\\frac76}$ は指数を足した、$a^{\\frac43}$ は指数どうしを割った、$a^{-\\frac16}$ は引く順序を逆にした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"$\\sqrt{2},\\ \\sqrt[3]{3},\\ \\sqrt[6]{6}$ を小さい順に並べたものを選べ。","c":["$\\sqrt[6]{6}<\\sqrt{2}<\\sqrt[3]{3}$","$\\sqrt{2}<\\sqrt[3]{3}<\\sqrt[6]{6}$","$\\sqrt[6]{6}<\\sqrt[3]{3}<\\sqrt{2}$","$\\sqrt[3]{3}<\\sqrt{2}<\\sqrt[6]{6}$"],"a":0,"e":"それぞれ6乗すると $(\\sqrt2)^6=2^3=8$、$(\\sqrt[3]{3})^6=3^2=9$、$(\\sqrt[6]{6})^6=6$ で、$6<8<9$ より $\\sqrt[6]{6}<\\sqrt2<\\sqrt[3]{3}$。根号の中の数だけで並べる誤り、6乗で $2^3$ と $3^2$ を取り違える誤り、大小を逆に読む誤りに注意。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"方程式 $9^x-10\\cdot 3^x+9=0$ を解け。","c":["$x=0,\\,2$","$x=1,\\,9$","$x=1,\\,2$","$x=0,\\,3$"],"a":0,"e":"$3^x=t\\ (t>0)$ とおくと $t^2-10t+9=0$、$(t-1)(t-9)=0$ で $t=1,9$。よって $x=0,2$。$x=1,9$ は $t$ の値のまま答えた誤り、$x=1,2$ は $3^x=1$ を $x=1$ とした誤り、$x=0,3$ は $9\\div3$ から $x=3$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"不等式 $\\left(\\frac{1}{2}\\right)^{2x-1}\\ge 8$ を解け。","c":["$x\\le -1$","$x\\ge -1$","$x\\le 2$","$x\\le -2$"],"a":0,"e":"$8=\\left(\\frac12\\right)^{-3}$。底 $\\frac12$ は1より小さいので不等号の向きが変わり $2x-1\\le-3$、$x\\le-1$。$x\\ge-1$ は向きを変え忘れた誤り、$x\\le2$ は $8=\\left(\\frac12\\right)^{3}$ とした誤り、$x\\le-2$ は移項で $-1$ の符号を変え忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"方程式 $\\log_2(x-1)+\\log_2(x+2)=2$ を解け。","c":["$x=2$","$x=-3,\\,2$","$x=\\frac{3}{2}$","$x=\\frac{-1+\\sqrt{17}}{2}$"],"a":0,"e":"真数条件は $x>1$。左辺は $\\log_2(x-1)(x+2)$ なので $(x-1)(x+2)=4$、$x^2+x-6=0$ で $x=-3,2$。条件より $x=2$。$x=-3,2$ は真数条件の確認漏れ、$\\frac32$ は真数の和を4とした誤り、$\\sqrt{17}$ を含む値は右辺の2を真数2とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"不等式 $\\log_{\\frac{1}{3}}(x-2)>-2$ を解け。","c":["$2<x<11$","$x>11$","$x<11$","$2<x<\\frac{19}{9}$"],"a":0,"e":"真数条件 $x>2$。$-2=\\log_{\\frac13}9$ で、底が1より小さいので $x-2<9$、$x<11$。よって $2<x<11$。$x>11$ は向きの変え忘れ、$x<11$ は真数条件の落とし、$\\frac{19}{9}$ は $\\left(\\frac13\\right)^{-2}$ を $\\frac19$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"$\\log_{10}2=0.3010,\\ \\log_{10}3=0.4771$ とする。$6^{20}$ は何桁の整数か。","c":["$16$ 桁","$15$ 桁","$17$ 桁","$14$ 桁"],"a":0,"e":"$\\log_{10}6^{20}=20(0.3010+0.4771)=15.562$ より $10^{15}<6^{20}<10^{16}$ で16桁。15桁は整数部分をそのまま桁数とした誤り、14桁は $10^{15}$ を15桁と数えた誤り、17桁は $2^{20}$ の7桁と $3^{20}$ の10桁を足した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"$\\log_{10}2=0.3010,\\ \\log_{10}3=0.4771$ とする。$0.6^{30}$ を小数で表すと、小数第何位に初めて $0$ でない数字が現れるか。","c":["小数第 $7$ 位","小数第 $6$ 位","小数第 $8$ 位","小数第 $24$ 位"],"a":0,"e":"$\\log_{10}0.6=\\log_{10}\\frac{6}{10}=-0.2219$ で、$\\log_{10}0.6^{30}=-6.657$。$10^{-7}<0.6^{30}<10^{-6}$ より第7位。第6位は $-6.657$ の整数部分を $-6$ とした誤り、第8位は $-7$ にさらに1を足した誤り、第24位は $\\log_{10}0.6=-\\log_{10}6$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"$a=\\log_2 5,\\ b=\\log_4 20,\\ c=\\frac{5}{2}$ の大小関係として正しいものを選べ。","c":["$b<a<c$","$a<b<c$","$a<c<b$","$c<a<b$"],"a":0,"e":"底を2にそろえると $b=\\frac{\\log_2 20}{2}=\\log_2\\sqrt{20}$、$c=\\log_2 2^{\\frac52}=\\log_2\\sqrt{32}$、$a=\\log_2\\sqrt{25}$。底2は1より大きいので $b<a<c$。$a<b<c$ は真数5と20だけで比べた誤り、$a<c<b$ は $b=2\\log_2 20$ とした誤り、$c<a<b$ は大小を逆にした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"shisu","q":"不等式 $\\log_{\\frac12}(x-1)\\ge\\log_{\\frac12}(3-x)$ を次のように解いた。最初に誤っているのはどこか。\n①　真数条件より $1<x<3$\n②　底が1より小さいから $x-1\\ge 3-x$\n③　よって $x\\ge 2$\n④　①、③より $2\\le x<3$","c":["②","①","③","④"],"a":0,"e":"底 $\\frac12$ は1より小さいので、真数の大小は不等号と逆になり、正しくは $x-1\\le3-x$。最初の誤りは②。正しい解は $x\\le2$ と①から $1<x\\le2$。③と④は②の式から正しく導かれている。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"$\\log_{10}2=0.3010$ とする。$2^n$ が20桁の整数となる最小の自然数 $n$ を求めよ。","c":["$64$","$63$","$67$","$66$"],"a":0,"e":"20桁となる条件は $19\\le n\\log_{10}2<20$、すなわち $63.1\\cdots\\le n<66.4\\cdots$。最小の $n$ は64。63は $63.1\\cdots$ を切り捨てた誤り、67は $n\\log_{10}2\\ge20$ として21桁の条件で解いた誤り、66は最大の $n$ と取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"関数 $y=\\log_2 x$ と $y=\\log_{\\frac12}x$ のグラフについて、正しい記述を選べ。","c":["2つのグラフは $x$ 軸に関して対称である","2つのグラフは $y$ 軸に関して対称である","2つのグラフは直線 $y=x$ に関して対称である","$y=\\log_{\\frac12}x$ は $x>0$ で増加する"],"a":0,"e":"$\\log_{\\frac12}x=\\frac{\\log_2 x}{\\log_2\\frac12}=-\\log_2 x$ なので、2つのグラフは $x$ 軸に関して対称。$y$ 軸対称なのは $y=2^x$ と $y=\\left(\\frac12\\right)^x$ の組。$y=x$ に関して対称なのは $y=\\log_2 x$ と $y=2^x$ のような逆関数の組。底が1より小さい対数関数は減少する。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"shisu","q":"関数 $y=4^x-2^{x+2}+5\\ (-1\\le x\\le 2)$ の最大値を $M$、最小値を $m$ とする。組 $(M,\\,m)$ を求めよ。","c":["$(5,\\,1)$","$(10,\\,1)$","$(13,\\,4)$","$\\left(5,\\,\\frac{13}{4}\\right)$"],"a":0,"e":"$2^x=t$ とおくと $\\frac12\\le t\\le4$ で $y=t^2-4t+5=(t-2)^2+1$。$t=2$ で最小値1、$t=4$ で最大値5。$(10,1)$ は $t$ の範囲を $-1\\le t\\le2$ とした誤り、$(13,4)$ は $2^{x+2}=2t$ とした誤り、$\\frac{13}{4}$ は頂点を見落とし端の値を最小とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"shisu","q":"$x>0,\\ y>0,\\ x+2y=8$ のとき、$\\log_2 x+\\log_2 y$ の最大値を求めよ。","c":["$3$","$4$","$8$","$1$"],"a":0,"e":"与式は $\\log_2 xy$。相加平均・相乗平均の関係より $8=x+2y\\ge2\\sqrt{2xy}$ で $xy\\le8$（等号は $x=4,\\ y=2$）。最大値は $\\log_2 8=3$。4は $xy\\le16$ とした誤り、8は $xy$ の最大値を答えた誤り、1は $\\sqrt{2xy}\\le4$ を2乗せず $2xy\\le4$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"shisu","q":"$0<a<1$ とする。次の記述のうち、誤っているものを選べ。","c":["$a^{-1}<1$","$a^3<a^2$","$\\log_a 3<\\log_a 2$","$\\log_a\\frac{1}{2}>0$"],"a":0,"e":"$0<a<1$ では $a^x$ も $\\log_a x$ も減少する。$3>2$ から $a^3<a^2$、$\\log_a3<\\log_a2$ は正しく、$\\log_a\\frac12>\\log_a1=0$ も正しい。$a^{-1}=\\frac1a>1$ なので $a^{-1}<1$ が誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"shisu","q":"$x$ の方程式 $4^x-2^{x+1}+a=0$ が異なる2つの実数解をもつような定数 $a$ の値の範囲を求めよ。","c":["$0<a<1$","$a<1$","$0<a\\le 1$","$0\\le a<1$"],"a":0,"e":"$2^x=t$ とおくと、$t^2-2t+a=0$ が異なる2つの正の解をもてばよい。判別式 $4-4a>0$、2解の和 $2>0$、積 $a>0$ より $0<a<1$。$a<1$ は積の条件の落とし、$0<a\\le1$ は重解を含めた誤り、$0\\le a<1$ は $t=0$ も許した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"bibun","q":"関数 $f(x)=x^2-3x$ について、$x$ が $1$ から $3$ まで変化するときの平均変化率を求めよ。","c":["$1$","$2$","$-1$","$3$"],"a":0,"e":"平均変化率は $\\frac{f(3)-f(1)}{3-1}=\\frac{0-(-2)}{2}=1$。$2$ は $x$ の変化量 $2$ で割り忘れた値。$-1$ と $3$ は、$f'(x)=2x-3$ に $x=1,\\ x=3$ を代入した微分係数と取り違えた値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"関数 $y=(2x-1)(x+3)$ を微分せよ。","c":["$y'=4x+5$","$y'=4x+7$","$y'=2x+5$","$y'=4x+2$"],"a":0,"e":"展開すると $y=2x^2+5x-3$ なので $y'=4x+5$。$4x+7$ は展開で $-x$ を $+x$ として $7x$ とした誤り、$2x+5$ は $2x^2$ の微分を $2x$ とした誤り、$4x+2$ は定数 $-3$ を微分後も残した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"関数 $f(x)=x^3-2x^2+5$ について、$f'(2)$ の値を求めよ。","c":["$4$","$5$","$8$","$9$"],"a":0,"e":"$f'(x)=3x^2-4x$ より $f'(2)=12-8=4$。$5$ は $f(2)$ を計算した値、$8$ は $-2x^2$ の微分を $-2x$ とした値、$9$ は定数 $5$ を微分後も残して $3x^2-4x+5$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"曲線 $y=x^2-4x+3$ 上の点 $(3,\\,0)$ における接線の方程式を求めよ。","c":["$y=2x-6$","$y=2x+6$","$y=6x-18$","$y=-x+3$"],"a":0,"e":"$y'=2x-4$ より傾きは $2\\cdot3-4=2$。接線は $y-0=2(x-3)$ で $y=2x-6$。$y=2x+6$ は $x-3$ を $x+3$ とした誤り、$y=6x-18$ は傾きを $2x$ だけで求めた誤り、$y=-x+3$ は $x^2$ の微分を $x$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"関数 $f(x)=2x^3+3x^2-12x+1$ の極大値を求めよ。","c":["$21$","$-6$","$14$","$-2$"],"a":0,"e":"$f'(x)=6x^2+6x-12=6(x+2)(x-1)$。$x=-2$ の前後で $f'(x)$ が正から負に変わるので、極大値は $f(-2)=21$。$-6$ は極小値 $f(1)$ と取り違えた値、$14$ は $6(x-2)(x+1)$ と符号を誤った値、$-2$ は極大となる $x$ を答えた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"関数 $f(x)=-x^3+6x^2-9x$ が増加する $x$ の値の範囲を求めよ。","c":["$1\\le x\\le 3$","$x\\le 1,\\ 3\\le x$","$-3\\le x\\le -1$","$0\\le x\\le 3$"],"a":0,"e":"$f'(x)=-3x^2+12x-9=-3(x-1)(x-3)$。$f'(x)\\ge0$ となるのは $1\\le x\\le3$。$x\\le1,\\ 3\\le x$ は $-3$ で割るとき不等号の向きを変え忘れた誤り、$-3\\le x\\le-1$ は因数分解の符号ミス、$0\\le x\\le3$ は $f(x)=-x(x-3)^2$ の解と混同した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"関数 $f(x)=x^2+ax$ が $f'(2)=1$ を満たすとき、定数 $a$ の値を求めよ。","c":["$a=-3$","$a=-\\frac{3}{2}$","$a=-1$","$a=5$"],"a":0,"e":"$f'(x)=2x+a$ より $f'(2)=4+a=1$、$a=-3$。$-\\frac32$ は $f(2)=4+2a=1$ と $f$ の値で式を立てた誤り、$-1$ は $x^2$ の微分を $x$ とした誤り、$5$ は $4$ を移項するとき符号を変え忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"関数 $f(x)=x^3$ について、正しい記述を選べ。","c":["$f'(0)=0$ であるが、$x=0$ で極値をとらない","$f'(0)=0$ であるから、$x=0$ で極小値をとる","$f(x)$ は $x<0$ の範囲で減少する","$x=0$ の前後で $f'(x)$ の符号が変わる"],"a":0,"e":"$f'(x)=3x^2\\ge0$ で、$f'(0)=0$ だが $x=0$ の前後で $f'(x)$ はどちらも正。符号が変わらないので $x=0$ で極値をとらず、$f(x)$ はつねに増加する。「$f'(a)=0$ ならば極値」は誤りで、前後の符号の変化まで確かめる必要がある。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"bibun","q":"点 $(0,\\,2)$ から曲線 $y=x^3-x$ に引いた接線の方程式を求めよ。","c":["$y=2x+2$","$y=2x-2$","$y=-x+2$","$y=3x+2$"],"a":0,"e":"接点を $(t,\\ t^3-t)$ とすると接線は $y=(3t^2-1)x-2t^3$。点 $(0,2)$ を通るので $-2t^3=2$、$t=-1$ で $y=2x+2$。$y=2x-2$ は $t=1$ と符号を誤った式、$y=-x+2$ は $(0,2)$ を接点とみた誤り、$y=3x+2$ は傾きの $-1$ を落とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"関数 $f(x)=x^3+ax^2+bx+1$ が $x=-1$ で極大、$x=3$ で極小となるとき、定数 $a,\\,b$ の組 $(a,\\,b)$ を求めよ。","c":["$(-3,\\,-9)$","$(3,\\,-9)$","$(-6,\\,-9)$","$(-2,\\,-3)$"],"a":0,"e":"$f'(x)=3x^2+2ax+b$ が $3(x+1)(x-3)=3x^2-6x-9$ に一致するので $2a=-6,\\ b=-9$、$(a,b)=(-3,-9)$。$(3,-9)$ は $3(x-1)(x+3)$ とした符号ミス、$(-6,-9)$ は $ax^2$ の微分を $ax$ とした誤り、$(-2,-3)$ は $x^2$ の係数3を落とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"関数 $f(x)=x^3-6x^2+9x\\ (-1\\le x\\le 5)$ の最大値を $M$、最小値を $m$ とする。組 $(M,\\,m)$ を求めよ。","c":["$(20,\\,-16)$","$(4,\\,0)$","$(20,\\,0)$","$(4,\\,-16)$"],"a":0,"e":"$f'(x)=3(x-1)(x-3)$。極大値 $f(1)=4$、極小値 $f(3)=0$、端の値は $f(-1)=-16$、$f(5)=20$。これらを比べて $M=20,\\ m=-16$。$(4,0)$ は極値だけで判断した誤り、$(20,0)$ は左端、$(4,-16)$ は右端の値を見落とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"$x$ の方程式 $x^3-3x-a=0$ が異なる3つの実数解をもつような定数 $a$ の値の範囲を求めよ。","c":["$-2<a<2$","$-2\\le a\\le 2$","$a<-2,\\ 2<a$","$-1<a<1$"],"a":0,"e":"$x^3-3x=a$ と変形し、$y=x^3-3x$ と直線 $y=a$ の共有点を考える。極大値 $f(-1)=2$、極小値 $f(1)=-2$ なので $-2<a<2$。等号を含めると解は2個になる。$a<-2,\\ 2<a$ は解が1個の範囲、$-1<a<1$ は極値をとる $x$ の値と混同した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"関数 $f(x)=x^3-3x^2+4$ の極値を次のように求めた。最初に誤っているのはどこか。\n①　$f'(x)=3x^2-6x=3x(x-2)$\n②　$f'(x)=0$ より $x=0,\\ 2$\n③　$x<0$ で $f'(x)<0$、$0<x<2$ で $f'(x)>0$、$x>2$ で $f'(x)<0$\n④　よって $x=0$ で極小値 $4$、$x=2$ で極大値 $0$ をとる","c":["③","①","②","④"],"a":0,"e":"$f'(x)=3x(x-2)$ は、$x<0$ と $x>2$ で正、$0<x<2$ で負。③は符号が逆で、ここが最初の誤り。正しくは $x=0$ で極大値 $4$、$x=2$ で極小値 $0$。①②は正しく、④は③の増減から正しく導かれている。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"曲線 $y=x^3-3x^2$ 上の点における接線の傾きの最小値を求めよ。","c":["$-3$","$-1$","$-2$","$0$"],"a":0,"e":"接線の傾きは $y'=3x^2-6x=3(x-1)^2-3$ で、$x=1$ のとき最小値 $-3$。$-1$ は平方完成で $3(x-1)^2-1$ と定数の処理を誤った値、$-2$ は $x=1$ のときの $y$ 座標を答えた誤り、$0$ は極値をとる点の傾き $y'=0$ と混同した値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"1辺の長さが $12$ の正方形の厚紙の四隅から、1辺の長さ $x$ の正方形を切り取り、残りを折り曲げてふたのない直方体の箱を作る。箱の容積の最大値を求めよ。","c":["$128$","$256$","$64$","$108$"],"a":0,"e":"底面は1辺 $12-2x$ の正方形、高さ $x$ で $V=x(12-2x)^2=4x^3-48x^2+144x\\ (0<x<6)$。$V'=12(x-2)(x-6)$ より $x=2$ で最大値 $128$。$256$ は底面の1辺を $12-x$ とした誤り、$64$ は底面積を答えた誤り、$108$ は増減を調べず $x=3$ で最大とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"関数 $f(x)=x^3-3ax^2+3x$ が極値をもつような定数 $a$ の値の範囲を求めよ。","c":["$a<-1,\\ 1<a$","$-1<a<1$","$a\\le -1,\\ 1\\le a$","$a>1$"],"a":0,"e":"極値をもつのは $f'(x)=3x^2-6ax+3$ の符号が変わるとき、すなわち $f'(x)=0$ が異なる2つの実数解をもつとき。$\\frac{D}{4}=9a^2-9>0$ より $a<-1,\\ 1<a$。$-1<a<1$ は向きの誤り、等号つきは重解でも極値をもつとした誤り、$a>1$ は負の範囲の落とし。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"bibun","q":"$a$ を定数とし、$f(x)=x^3+ax$ とする。次の記述のうち、誤っているものを選べ。","c":["$a<0$ のとき、極大値と極小値の和は正である","$a>0$ のとき、$f(x)$ はつねに増加する","$a=0$ のとき、$f(x)$ は極値をもたない","$a<0$ のとき、$f(x)$ は極大値と極小値をもつ"],"a":0,"e":"$f'(x)=3x^2+a$。$a>0$ なら $f'(x)>0$ で増加、$a=0$ なら $f'(x)=3x^2$ で符号が変わらず極値なし、$a<0$ なら $x=\\pm\\sqrt{-\\frac{a}{3}}$ で極値をもつ。$f(-x)=-f(x)$ より極大値と極小値は絶対値が等しく符号が逆なので、和は $0$。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"bibun","q":"$0<a<1$ とする。関数 $f(x)=x^3-3a^2x$ の $0\\le x\\le 1$ における最小値を $a$ で表せ。","c":["$-2a^3$","$2a^3$","$1-3a^2$","$a^3-3a^2$"],"a":0,"e":"$f'(x)=3(x+a)(x-a)$ より、$0\\le x\\le1$ では $x=a$ で極小かつ最小。最小値は $f(a)=a^3-3a^3=-2a^3$。$2a^3$ は極大値 $f(-a)$、$1-3a^2$ は右端の値 $f(1)$ と取り違えた誤り、$a^3-3a^2$ は $3a^2\\cdot a$ を $3a^2$ とした計算ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"bibun","q":"$x$ の方程式 $x^3-3x^2+a=0$ が、異なる2つの正の解と1つの負の解をもつような定数 $a$ の値の範囲を求めよ。","c":["$0<a<4$","$-4<a<0$","$0<a<2$","$0\\le a<4$"],"a":0,"e":"$x^3-3x^2=-a$ と変形し、$y=x^3-3x^2$ と直線 $y=-a$ の共有点を考える。極大値 $0\\ (x=0)$、極小値 $-4\\ (x=2)$ なので、条件は $-4<-a<0$、すなわち $0<a<4$。$-4<a<0$ は $-a$ の符号の処理ミス、$0<a<2$ は極小となる $x$ の値と混同、$0\\le a<4$ は $a=0$ で $x=0$ が重解になることの見落とし。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"bibun","q":"関数 $f(x)=x^3-3x$ の $0\\le x\\le a$ における最大値が $f(a)$ となるような正の定数 $a$ の値の範囲を求めよ。","c":["$a\\ge\\sqrt{3}$","$a>\\sqrt{3}$","$a\\ge 1$","$a\\ge 2$"],"a":0,"e":"$f(x)$ は $0\\le x\\le1$ で減少、$x\\ge1$ で増加するので、最大値は $f(0)=0$ と $f(a)$ の大きい方で、条件は $f(a)\\ge0$。$a(a^2-3)\\ge0$ より $a\\ge\\sqrt3$。$a=\\sqrt3$ も $f(a)=f(0)$ で適するので $a>\\sqrt3$ は誤り。$a\\ge1$ は極小点を越えればよいとした誤り、$a\\ge2$ は極大値 $f(-1)=2$ と比べた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sekibun","q":"不定積分 $\\int(3x^2-4x+1)\\,dx$ を求めよ。ただし、$C$ は積分定数とする。","c":["$x^3-2x^2+x+C$","$x^3-4x^2+x+C$","$x^3-2x^2+C$","$6x-4+C$"],"a":0,"e":"$\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$ より $x^3-2x^2+x+C$。$x^3-4x^2+x+C$ は $-4x$ の積分で2で割り忘れた誤り、$x^3-2x^2+C$ は定数 $1$ の積分を $0$ とした誤り、$6x-4+C$ は積分と微分を取り違えた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"定積分 $\\int_1^3(x^2-2x+3)\\,dx$ の値を求めよ。","c":["$\\frac{20}{3}$","$9$","$\\frac{34}{3}$","$\\frac{2}{3}$"],"a":0,"e":"$F(x)=\\frac{x^3}{3}-x^2+3x$ とすると $F(3)-F(1)=9-\\frac73=\\frac{20}{3}$。$9$ は下端の $F(1)$ を引き忘れた値、$\\frac{34}{3}$ は $F(1)$ を足した値、$\\frac23$ は定数 $3$ の原始関数を $3x$ でなく $3$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"$F'(x)=2x-3$、$F(1)=2$ を満たす関数 $F(x)$ を求めよ。","c":["$F(x)=x^2-3x+4$","$F(x)=x^2-3x+2$","$F(x)=x^2-3x$","$F(x)=2x^2-3x+3$"],"a":0,"e":"$F(x)=x^2-3x+C$ とおくと $F(1)=-2+C=2$ で $C=4$。$x^2-3x+2$ は $F(1)$ の値をそのまま $C$ とした誤り、$x^2-3x$ は条件を使わず $C=0$ とした誤り、$2x^2-3x+3$ は $2x$ の積分を $2x^2$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"放物線 $y=x^2-4x+3$ と $x$ 軸で囲まれた部分の面積を求めよ。","c":["$\\frac{4}{3}$","$\\frac{2}{3}$","$\\frac{8}{3}$","$8$"],"a":0,"e":"$x^2-4x+3=0$ より $x=1,3$。$1\\le x\\le3$ で $y\\le0$ なので $S=-\\int_1^3(x-1)(x-3)\\,dx=\\frac{(3-1)^3}{6}=\\frac43$。$\\frac23$ は $(3-1)^2$ とした誤り、$\\frac83$ は $\\frac16$ を $\\frac13$ と覚え違えた誤り、$8$ は $\\frac16$ を掛け忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"定積分 $\\int_{-2}^{2}(x^3+3x^2-x+1)\\,dx$ の値を求めよ。","c":["$20$","$10$","$0$","$4$"],"a":0,"e":"奇数次の項 $x^3,\\ -x$ は $-2$ から $2$ の積分で $0$、偶数次の項は $2\\int_0^2$ になる。よって $2\\int_0^2(3x^2+1)\\,dx=2(8+2)=20$。$10$ は2倍し忘れた値、$0$ はすべての項を $0$ とした誤り、$4$ は奇数次と偶数次を取り違えて $2\\int_0^2(x^3-x)\\,dx$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"次の等式のうち、どのような整式 $f(x),\\ g(x)$ と定数 $a,\\ b,\\ c$ についても成り立つものを選べ。","c":["$\\int_a^b f(x)\\,dx=-\\int_b^a f(x)\\,dx$","$\\int_a^a f(x)\\,dx=f(a)$","$\\int_a^b f(x)g(x)\\,dx=\\int_a^b f(x)\\,dx\\times\\int_a^b g(x)\\,dx$","$\\int_a^c f(x)\\,dx=\\int_a^b f(x)\\,dx-\\int_b^c f(x)\\,dx$"],"a":0,"e":"上端と下端を入れかえると符号が変わるので、$\\int_a^b f(x)\\,dx=-\\int_b^a f(x)\\,dx$ は正しい。$\\int_a^a f(x)\\,dx$ はつねに $0$。積の積分は積分の積にならない。区間を分けるときは $\\int_a^b+\\int_b^c$ と足す。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"$\\dfrac{d}{dx}\\int_1^x(t^2-3t)\\,dt$ を計算せよ。","c":["$x^2-3x$","$x^2-3x+2$","$2x-3$","$\\frac{1}{3}x^3-\\frac{3}{2}x^2$"],"a":0,"e":"$\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)$ なので答えは $x^2-3x$。下端の $1$ は定数なので、微分すると消える。$x^2-3x+2$ は下端の値 $f(1)=-2$ を引いた誤り、$2x-3$ は被積分関数をさらに微分した誤り、$\\frac13x^3-\\frac32x^2$ は原始関数を書いただけで微分を忘れた式。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"定積分 $\\int_0^2(2x-1)^2\\,dx$ の値を求めよ。","c":["$\\frac{14}{3}$","$\\frac{38}{3}$","$\\frac{28}{3}$","$\\frac{9}{2}$"],"a":0,"e":"展開して $\\int_0^2(4x^2-4x+1)\\,dx=\\frac{32}{3}-8+2=\\frac{14}{3}$。$\\frac{38}{3}$ は $(2x-1)^2=4x^2+1$ と展開した誤り、$\\frac{28}{3}$ は原始関数を $\\frac{(2x-1)^3}{3}$ とした誤り（正しくは $\\frac{(2x-1)^3}{6}$）、$\\frac92$ はその $x=0$ での値を $0$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"sekibun","q":"放物線 $y=2x^2$ と直線 $y=2x+4$ で囲まれた部分の面積を求めよ。","c":["$9$","$\\frac{9}{2}$","$3$","$18$"],"a":0,"e":"$2x^2=2x+4$ より $x=-1,2$。$S=\\int_{-1}^2\\{(2x+4)-2x^2\\}\\,dx=2\\cdot\\frac{(2+1)^3}{6}=9$。$\\frac92$ は $x^2$ の係数 $2$ を掛け忘れた値、$3$ は $(2+1)^2$ とした値、$18$ は $\\frac16$ を $\\frac13$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"関数 $f(x)$ が $f(x)=6x^2-x\\int_0^1 f(t)\\,dt$ を満たすとき、$f(x)$ を求めよ。","c":["$f(x)=6x^2-\\frac{4}{3}x$","$f(x)=6x^2-x$","$f(x)=6x^2-4x$","$f(x)=6x^2-\\frac{3}{2}x$"],"a":0,"e":"$\\int_0^1 f(t)\\,dt=k$ とおくと $f(x)=6x^2-kx$。$k=\\int_0^1(6t^2-kt)\\,dt=2-\\frac{k}{2}$ より $k=\\frac43$。$6x^2-x$ は $kt$ の積分の $\\frac12$ の落とし、$6x^2-4x$ は $k=2+\\frac{k}{2}$ とした符号ミス、$6x^2-\\frac32x$ は $\\int_0^1 t\\,dt=\\frac13$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"等式 $\\int_a^x f(t)\\,dt=x^2-3x+2$ を満たす関数 $f(x)$ と定数 $a$ があるとき、$a$ の値をすべて求めよ。","c":["$a=1,\\,2$","$a=-1,\\,-2$","$a=\\frac{3}{2}$","$a=0,\\,3$"],"a":0,"e":"両辺に $x=a$ を代入すると左辺は $0$ なので $a^2-3a+2=0$、$a=1,2$（両辺を微分すると $f(x)=2x-3$）。$a=-1,-2$ は因数分解の符号ミス、$a=\\frac32$ は $f(a)=0$ と取り違えた値、$a=0,3$ は定数項 $2$ を積分定数とみて落とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"放物線 $y=x^2-2x$ と直線 $y=mx$ で囲まれた部分の面積が $36$ となるような定数 $m$ の値を求めよ。ただし、$m>-2$ とする。","c":["$m=4$","$m=-8,\\,4$","$m=8$","$m=6$"],"a":0,"e":"$x^2-2x=mx$ より $x=0,\\ m+2$。$m+2>0$ なので面積は $\\frac{(m+2)^3}{6}=36$、$m+2=6$、$m=4$。$m=-8,4$ は条件 $m>-2$ を確かめなかった誤り、$m=8$ は交点を $x=m-2$ とした符号ミス、$m=6$ は $m+2=6$ を $m=6$ と取り違えた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"曲線 $y=x^2-1$ と $x$ 軸、および2直線 $x=0,\\ x=2$ で囲まれた2つの部分の面積の和 $S$ を、次のように求めた。最初に誤っているのはどこか。\n①　$0\\le x\\le1$ で $y\\le0$、$1\\le x\\le2$ で $y\\ge0$\n②　$S=\\int_0^1(x^2-1)\\,dx+\\int_1^2(x^2-1)\\,dx$\n③　$S=\\left(-\\frac{2}{3}\\right)+\\frac{4}{3}$\n④　$S=\\frac{2}{3}$","c":["②","①","③","④"],"a":0,"e":"$y\\le0$ の区間では面積は $-\\int_0^1(x^2-1)\\,dx$ と符号を変えて求める。②でそれを忘れているのが最初の誤り。正しくは $S=\\frac23+\\frac43=2$。①は正しく、③④は②の式から正しく計算されている。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"$f(x)=x^2-4$ とする。次の記述のうち、誤っているものを選べ。","c":["曲線 $y=f(x)$ と $x$ 軸で囲まれた面積は $\\int_{-2}^{2}f(x)\\,dx$","$\\int_{-2}^{2}f(x)\\,dx$ の値は負である","$\\int_{-3}^{3}f(x)\\,dx=2\\int_{0}^{3}f(x)\\,dx$","$\\int_{0}^{3}f(x)\\,dx=\\int_{0}^{2}f(x)\\,dx+\\int_{2}^{3}f(x)\\,dx$"],"a":0,"e":"$-2\\le x\\le2$ では $f(x)\\le0$ なので $\\int_{-2}^{2}f(x)\\,dx=-\\frac{32}{3}$ は負で、面積はこれに $-1$ を掛けた $\\frac{32}{3}$。したがって面積を $\\int_{-2}^{2}f(x)\\,dx$ とする記述が誤り。$f(x)$ は偶関数なので $2\\int_0^3$ の式は正しく、区間を分ける式も正しい。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"曲線 $y=x^3-3x$ と $x$ 軸で囲まれた2つの部分の面積の和を求めよ。","c":["$\\frac{9}{2}$","$\\frac{9}{4}$","$3$","$\\frac{27}{2}$"],"a":0,"e":"$x^3-3x=0$ より $x=0,\\ \\pm\\sqrt3$。2つの部分は原点に関して対称なので、和は $2\\int_0^{\\sqrt3}(3x-x^3)\\,dx=2\\left(\\frac92-\\frac94\\right)=\\frac92$。$\\frac94$ は片方だけの面積、$3$ は $x^3$ の積分を $\\frac{x^4}{3}$ とした値、$\\frac{27}{2}$ は $3x$ の積分を $3x^2$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"$\\int_0^a(x^2-2x)\\,dx=0$ を満たす正の定数 $a$ の値を求めよ。","c":["$a=3$","$a=2$","$a=6$","$a=1$"],"a":0,"e":"左辺 $=\\frac{a^3}{3}-a^2=\\frac{a^2(a-3)}{3}$ なので、$a>0$ より $a=3$。$a=2$ は被積分関数 $x^2-2x=0$ の解と混同した値、$a=6$ は $2x$ の積分を $2x^2$ とした値、$a=1$ は $x^2$ の積分を $x^3$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"sekibun","q":"$F(x)=\\int_0^x(t^2-4t+3)\\,dt$ の極大値を求めよ。","c":["$\\frac{4}{3}$","$0$","$-\\frac{2}{3}$","$1$"],"a":0,"e":"$F'(x)=x^2-4x+3=(x-1)(x-3)$ で、$x=1$ の前後で正から負に変わるので極大値は $F(1)=\\frac13-2+3=\\frac43$。$0$ は極小値 $F(3)$ と取り違えた値、$-\\frac23$ は $4t$ の積分を $4t^2$ とした値、$1$ は極大となる $x$ を答えた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sekibun","q":"$I(a)=\\int_a^{a+2}x^2\\,dx$ の最小値を求めよ。ただし、$a$ は実数の定数とする。","c":["$\\frac{2}{3}$","$2$","$\\frac{5}{3}$","$\\frac{26}{3}$"],"a":0,"e":"$I(a)=\\frac{(a+2)^3-a^3}{3}=2a^2+4a+\\frac83=2(a+1)^2+\\frac23$ なので、$a=-1$ で最小値 $\\frac23$。$2$ は $3$ で割り忘れた値、$\\frac53$ は平方完成で $2(a+1)^2-1+\\frac83$ とした誤り、$\\frac{26}{3}$ は $a=1$ を代入した軸の符号ミス。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sekibun","q":"放物線 $y=x^2$ 上の点 $(-1,\\,1)$、$(3,\\,9)$ における2本の接線と、この放物線で囲まれた部分の面積を求めよ。","c":["$\\frac{16}{3}$","$\\frac{32}{3}$","$\\frac{8}{3}$","$\\frac{28}{3}$"],"a":0,"e":"接線は $y=-2x-1$ と $y=6x-9$ で、交点の $x$ 座標は $1$。$S=\\int_{-1}^1(x+1)^2\\,dx+\\int_1^3(x-3)^2\\,dx=\\frac83+\\frac83=\\frac{16}{3}$。$\\frac{32}{3}$ は2点を結ぶ直線と取り違えた値、$\\frac83$ は片方だけ、$\\frac{28}{3}$ は接線の交点を $x=0$ とした値。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"sekibun","q":"放物線 $y=x^2$ と直線 $y=mx+1$ で囲まれた部分の面積の最小値を求めよ。ただし、$m$ は実数の定数とする。","c":["$\\frac{4}{3}$","$\\frac{2}{3}$","$\\frac{8}{3}$","$\\frac{32}{3}$"],"a":0,"e":"交点の $x$ 座標の差は $\\beta-\\alpha=\\sqrt{m^2+4}$ で、面積 $\\frac{(\\beta-\\alpha)^3}{6}$ は $m=0$ のとき最小値 $\\frac{2^3}{6}=\\frac43$。$\\frac23$ は2乗とした値、$\\frac83$ は $\\frac16$ を $\\frac13$ とした値、$\\frac{32}{3}$ は $\\sqrt{\\ }$ の付け忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"suretsu","q":"初項 $7$、公差 $-3$ の等差数列の第 $15$ 項を求めよ。","c":["$-35$","$-38$","$49$","$95$"],"a":0,"e":"$a_{15}=7+(15-1)\\cdot(-3)=-35$。$-38$ は $(n-1)$ でなく $n$ を掛けた誤り、$49$ は公差の符号を落として $+3$ で計算した誤り、$95$ は初項と公差を取り違えて $-3+14\\cdot7$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"第 $4$ 項が $11$、第 $10$ 項が $29$ である等差数列 $\\{a_n\\}$ の一般項を求めよ。","c":["$a_n=3n-1$","$a_n=3n+2$","$a_n=3n-4$","$a_n=3n+8$"],"a":0,"e":"$6d=29-11$ より公差 $d=3$、$a_1=11-3d=2$ なので $a_n=2+3(n-1)=3n-1$。$3n+2$ は $(n-1)$ を $n$ とした誤り、$3n-4$ は $a_1=11-4d$ とした誤り、$3n+8$ は第 $4$ 項を初項として扱った誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"初項 $5$、公差 $4$ の等差数列の、初項から第 $12$ 項までの和を求めよ。","c":["$324$","$348$","$297$","$648$"],"a":0,"e":"末項は $5+11\\cdot4=49$ なので $\\frac{12(5+49)}{2}=324$。$348$ は末項を $5+12\\cdot4$ とした誤り、$297$ は項数を $11$ とした誤り、$648$ は $2$ で割り忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"初項 $3$、公比 $-2$ の等比数列の第 $6$ 項を求めよ。","c":["$-96$","$96$","$192$","$-30$"],"a":0,"e":"$a_6=3\\cdot(-2)^{5}=3\\cdot(-32)=-96$。$96$ は $(-2)^5$ の符号の誤り、$192$ は指数を $6$ とした誤り、$-30$ は $(-2)^5$ を $(-2)\\cdot5$ と累乗を掛け算にした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"初項 $2$、公比 $3$ の等比数列の、初項から第 $5$ 項までの和を求めよ。","c":["$242$","$728$","$121$","$80$"],"a":0,"e":"$\\frac{2(3^5-1)}{3-1}=242$。$728$ は $3^6$ とした誤り、$121$ は初項 $2$ を掛け忘れた誤り、$80$ は $3^4$ とした項数の数え違い。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"$\\sum_{k=1}^{10}(3k-2)$ の値を求めよ。","c":["$145$","$163$","$115$","$310$"],"a":0,"e":"$3\\sum_{k=1}^{10}k-\\sum_{k=1}^{10}2=3\\cdot55-20=145$。$163$ は定数 $2$ を $10$ 倍し忘れた誤り、$115$ は $\\sum k$ を $\\frac{10\\cdot9}{2}$ とした誤り、$310$ は $\\sum k$ を $10\\cdot11$ として $2$ で割り忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"数列 $1,\\ 2,\\ 5,\\ 10,\\ 17,\\ \\cdots$ の一般項 $a_n$ を求めよ。","c":["$a_n=n^2-2n+2$","$a_n=n^2+1$","$a_n=n^2-2n+1$","$a_n=n^2-n$"],"a":0,"e":"階差数列は $2n-1$。$n\\ge2$ で $a_n=1+\\sum_{k=1}^{n-1}(2k-1)=1+(n-1)^2$ で、$n=1$ でも成り立つ。$n^2+1$ は和を $k=n$ まで取った誤り、$n^2-2n+1$ は初項の足し忘れ、$n^2-n$ は $\\sum1$ を $n-1$ 倍し忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"$a_1=1,\\ a_{n+1}=2a_n+1$ で定められる数列 $\\{a_n\\}$ の第 $5$ 項を求めよ。","c":["$31$","$15$","$63$","$46$"],"a":0,"e":"順に $a_2=3,\\ a_3=7,\\ a_4=15,\\ a_5=31$。$15$ は第 $4$ 項で止めた数え違い、$63$ は $1$ つ先の第 $6$ 項、$46$ は漸化式を $a_{n+1}=2(a_n+1)$ と読み違えた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"suretsu","q":"$a_1=5,\\ a_{n+1}=3a_n-4$ で定められる数列 $\\{a_n\\}$ の一般項を求めよ。","c":["$a_n=3^n+2$","$a_n=5\\cdot3^{n-1}+2$","$a_n=3^{n+1}+2$","$a_n=7\\cdot3^{n-1}-2$"],"a":0,"e":"$\\alpha=3\\alpha-4$ より $\\alpha=2$。$a_n-2=(5-2)\\cdot3^{n-1}$ より $a_n=3^n+2$。$5\\cdot3^{n-1}+2$ は $a_1-2$ でなく $a_1$ を使った誤り、$3^{n+1}+2$ は指数の誤り、$7\\cdot3^{n-1}-2$ は $\\alpha$ の符号の誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"$a_1=1,\\ a_{n+1}=a_n+3^n$ で定められる数列 $\\{a_n\\}$ の一般項を求めよ。","c":["$a_n=\\frac{3^n-1}{2}$","$a_n=\\frac{3^{n+1}-1}{2}$","$a_n=\\frac{3^{n-1}+1}{2}$","$a_n=\\frac{3^n-3}{2}$"],"a":0,"e":"$n\\ge2$ で $a_n=1+\\sum_{k=1}^{n-1}3^k=1+\\frac{3^n-3}{2}=\\frac{3^n-1}{2}$（$n=1$ でも成立）。和を $k=n$ まで取ると $3^{n+1}$、和の初項を $1$ とすると $\\frac{3^{n-1}+1}{2}$、$a_1$ を足し忘れると $\\frac{3^n-3}{2}$ になる。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"数列 $\\{a_n\\}$ の初項から第 $n$ 項までの和 $S_n$ が $S_n=n^2+2n+3$ であるとき、一般項 $a_n$ を求めよ。","c":["$a_1=6$、$n\\ge2$ のとき $a_n=2n+1$","$a_1=3$、$n\\ge2$ のとき $a_n=2n+1$","$a_1=6$、$n\\ge2$ のとき $a_n=2n+4$","$a_1=6$、$n\\ge2$ のとき $a_n=2n$"],"a":0,"e":"$a_1=S_1=6$。$n\\ge2$ で $a_n=S_n-S_{n-1}=2n+1$。これは $n=1$ のとき $3$ で $a_1$ と一致しない。$a_1=3$ は $n=1$ の確認忘れ、$2n+4$ は $S_{n-1}$ の定数 $3$ の書き忘れ、$2n$ は $2(n-1)$ を $2n-1$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"$\\sum_{k=1}^{n}\\frac{1}{(2k-1)(2k+1)}$ を求めよ。","c":["$\\frac{n}{2n+1}$","$\\frac{2n}{2n+1}$","$\\frac{n-1}{2n-1}$","$\\frac{n+1}{2n+1}$"],"a":0,"e":"部分分数に分けると、和は $\\frac12\\left(1-\\frac{1}{2n+1}\\right)=\\frac{n}{2n+1}$。$\\frac{2n}{2n+1}$ は $\\frac12$ の掛け忘れ、$\\frac{n-1}{2n-1}$ は最後に残る項を $\\frac{1}{2n-1}$ とした誤り、$\\frac{n+1}{2n+1}$ は残る項の符号の誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"$n=k$ のとき $3^k-1=2m$（$m$ は整数）と仮定する。$n=k+1$ のときの変形として正しいものを選べ。","c":["$3^{k+1}-1=3(3^k-1)+2$","$3^{k+1}-1=3(3^k-1)+3$","$3^{k+1}-1=3(3^k-1)-2$","$3^{k+1}-1=3(3^k-1)+4$"],"a":0,"e":"$3^{k+1}-1=3\\cdot3^k-3+2=3(3^k-1)+2=2(3m+1)$ となり $2$ の倍数。$+3$ は $-1$ を無視した誤り、$-2$ は $3-1$ の符号の誤り、$+4$ は $-1$ を $+1$ と写した誤り。","p":"すべての自然数 $n$ について $3^n-1$ が $2$ の倍数であることを、数学的帰納法で証明する。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"初項 $50$、公差 $-3$ の等差数列の初項から第 $n$ 項までの和を $S_n$ とする。$S_n$ が最大となる $n$ と、その最大値の組を求めよ。","c":["$n=17$、最大値 $442$","$n=18$、最大値 $441$","$n=16$、最大値 $440$","$n=17$、最大値 $884$"],"a":0,"e":"$a_n=53-3n$ は $n\\le17$ で正、$n\\ge18$ で負なので $S_{17}=\\frac{17(50+2)}{2}=442$ が最大。$n=18$ は負の項 $a_{18}=-1$ まで加えた誤り、$n=16$ は $a_n=50-3n$ とした誤り、$884$ は $2$ で割り忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"数列について述べた次の記述のうち、つねに正しいものを選べ。","c":["$\\{a_n\\}$ が公差 $d$ の等差数列ならば、$\\{a_{2n}\\}$ は公差 $2d$ の等差数列である","$\\{a_n\\}$ が公差 $d$ の等差数列ならば、$\\{2a_n\\}$ は公差 $d$ の等差数列である","$\\{a_n\\}$ が公比 $r$ の等比数列ならば、$\\{a_{2n}\\}$ は公比 $2r$ の等比数列である","$\\{a_n\\}$ が公比 $r$ の等比数列ならば、$\\{a_n+1\\}$ は公比 $r$ の等比数列である"],"a":0,"e":"$a_{2n+2}-a_{2n}=2d$ なので $\\{a_{2n}\\}$ の公差は $2d$ で正しい。$\\{2a_n\\}$ の公差は $2d$、$\\{a_{2n}\\}$ の公比は $r^2$。$\\{a_n+1\\}$ は一般に等比数列にならない（例: $1,\\ 2,\\ 4$ は $2,\\ 3,\\ 5$ になる）。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"次の証明で、最初に誤りを含む部分はどれか。（ア）$n=1$ のとき $4+2=6$ なので成り立つ。（イ）$n=k$ のとき成り立つと仮定し、$4^k+2=3m$（$m$ は整数）とおく。（ウ）$4^{k+1}+2=4\\cdot4^k+2=4(3m-2)+2=12m-6$ （エ）$12m-6=3(4m-3)$ で、$4m-3$ は整数だから $n=k+1$ のときも成り立つ。","c":["（エ）","（ア）","（イ）","（ウ）"],"a":0,"e":"（ウ）は $4^k=3m-2$ を代入しており正しい。（エ）は $12m-6=3(4m-2)$ が正しく、$3(4m-3)=12m-9$ なので誤り（結論は正しいが式変形が誤っている）。（イ）の仮定は帰納法の正しい手順で、（ア）の確認も正しい。","p":"すべての自然数 $n$ について $4^n+2$ が $3$ の倍数であることを、数学的帰納法で次のように証明した。","m":"難易度 ★★☆ 標準"},{"g":"suretsu","q":"自然数の列を $1\\,|\\,2,\\,3\\,|\\,4,\\,5,\\,6\\,|\\,7,\\,\\cdots$ のように、第 $m$ 群が $m$ 個の数を含むように区切る。第 $10$ 群に含まれる数の和を求めよ。","c":["$505$","$495$","$595$","$459$"],"a":0,"e":"第 $9$ 群の末項は $1+2+\\cdots+9=45$ なので第 $10$ 群は $46$ から $55$。和は $\\frac{10(46+55)}{2}=505$。$495$ は $45$ から始めた誤り、$595$ は $55$ から始めた誤り、$459$ は $1$ から $55$ の和から $46$ までの和を引いた（$46$ を引きすぎた）誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"suretsu","q":"$S_n=\\sum_{k=1}^{n}k\\cdot2^{k-1}$ を求めよ。","c":["$S_n=(n-1)\\cdot2^n+1$","$S_n=(n-1)\\cdot2^n-1$","$S_n=(n-1)\\cdot2^n$","$S_n=(n-2)\\cdot2^n+1$"],"a":0,"e":"$S_n-2S_n=(1+2+\\cdots+2^{n-1})-n\\cdot2^n=2^n-1-n\\cdot2^n$ より $S_n=(n-1)2^n+1$。$-1$ は最後の符号の誤り、$(n-1)2^n$ は等比数列の和を $2^n$ とした誤り、$(n-2)2^n+1$ は等比数列の項数を $n+1$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"suretsu","q":"$a_1=1,\\ a_{n+1}=\\frac{a_n}{2a_n+1}$ で定められる数列 $\\{a_n\\}$ の一般項を求めよ。ただし、すべての項は正である。","c":["$a_n=\\frac{1}{2n-1}$","$a_n=\\frac{1}{2n+1}$","$a_n=\\frac{1}{2^n-1}$","$a_n=\\frac{2}{n+1}$"],"a":0,"e":"逆数をとると $\\frac{1}{a_{n+1}}=\\frac{1}{a_n}+2$。$\\frac{1}{a_n}$ は初項 $1$、公差 $2$ の等差数列で $2n-1$。$\\frac{1}{2n+1}$ は $1+2n$ とした誤り、$\\frac{1}{2^n-1}$ は $\\frac{1}{a_{n+1}}=\\frac{2}{a_n}+1$ とした誤り、$\\frac{2}{n+1}$ は公差を $\\frac12$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"suretsu","q":"$a_1=1,\\ a_{n+1}=2a_n+n$ で定められる数列 $\\{a_n\\}$ の一般項を求めよ。","c":["$a_n=3\\cdot2^{n-1}-n-1$","$a_n=2^n-n$","$a_n=3\\cdot2^n-n-1$","$a_n=3\\cdot2^{n-1}-n+1$"],"a":0,"e":"$a_{n+1}+(n+1)+1=2(a_n+n+1)$ と変形でき、$a_n+n+1$ は初項 $3$、公比 $2$ の等比数列。よって $a_n=3\\cdot2^{n-1}-n-1$。$2^n-n$ は $a_n+n$ とおいた誤り、$3\\cdot2^n-n-1$ は指数の誤り、$-n+1$ は移項の符号の誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"tokei","q":"確率変数 $X$ のとる値が $1,\\ 2,\\ 3$ で、それぞれの値をとる確率が $\\frac15,\\ \\frac12,\\ \\frac{3}{10}$ である。$X$ の期待値 $E(X)$ を求めよ。","c":["$\\frac{21}{10}$","$2$","$\\frac{49}{10}$","$\\frac{19}{10}$"],"a":0,"e":"$E(X)=1\\cdot\\frac15+2\\cdot\\frac12+3\\cdot\\frac{3}{10}=\\frac{21}{10}$。$2$ は確率を考えず値を平均した誤り、$\\frac{49}{10}$ は $E(X^2)$ を求めた誤り、$\\frac{19}{10}$ は値 $1$ と $3$ の確率を逆に対応させた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"確率変数 $X$ のとる値が $1,\\ 2,\\ 4$ で、それぞれの値をとる確率が $\\frac12,\\ \\frac14,\\ \\frac14$ である。$X$ の分散 $V(X)$ を求めよ。","c":["$\\frac32$","$\\frac{11}{2}$","$\\frac{\\sqrt6}{2}$","$3$"],"a":0,"e":"$E(X)=2$、$E(X^2)=\\frac12+1+4=\\frac{11}{2}$ より $V(X)=\\frac{11}{2}-2^2=\\frac32$。$\\frac{11}{2}$ は $\\{E(X)\\}^2$ の引き忘れ、$\\frac{\\sqrt6}{2}$ は標準偏差を答えた誤り、$3$ は $E(X^2)$ を $1,\\ 4,\\ 16$ の単純平均 $7$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"確率変数 $X$ が $E(X)=5,\\ V(X)=4$ を満たす。$Y=-3X+2$ の期待値 $E(Y)$ と分散 $V(Y)$ の組を求めよ。","c":["$E(Y)=-13,\\ V(Y)=36$","$E(Y)=-13,\\ V(Y)=12$","$E(Y)=-13,\\ V(Y)=38$","$E(Y)=17,\\ V(Y)=36$"],"a":0,"e":"$E(Y)=-3\\cdot5+2=-13$、$V(Y)=(-3)^2\\cdot4=36$。$V(Y)=12$ は係数 $-3$ を $2$ 乗せず大きさ $3$ だけ掛けた誤り、$38$ は定数 $2$ を分散にも加えた誤り、$E(Y)=17$ は $-3\\cdot5$ の符号の誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"確率変数 $X$ が二項分布 $B\\left(5,\\ \\frac13\\right)$ に従うとき、$P(X=2)$ を求めよ。","c":["$\\frac{80}{243}$","$\\frac{8}{243}$","$\\frac{40}{243}$","$\\frac{160}{243}$"],"a":0,"e":"$P(X=2)={}_5\\mathrm{C}_2\\cdot\\frac{1}{9}\\cdot\\frac{8}{27}=\\frac{80}{243}$。$\\frac{8}{243}$ は ${}_5\\mathrm{C}_2$ の掛け忘れ、$\\frac{40}{243}$ は $\\frac13$ と $\\frac23$ の指数を逆にした誤り、$\\frac{160}{243}$ は ${}_5\\mathrm{P}_2=20$ を掛けた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"確率変数 $X$ が二項分布 $B\\left(200,\\ \\frac15\\right)$ に従うとき、$X$ の標準偏差 $\\sigma(X)$ を求めよ。","c":["$4\\sqrt2$","$32$","$2\\sqrt{10}$","$2\\sqrt2$"],"a":0,"e":"$V(X)=200\\cdot\\frac15\\cdot\\frac45=32$ より $\\sigma(X)=\\sqrt{32}=4\\sqrt2$。$32$ は分散のまま答えた誤り、$2\\sqrt{10}$ は $1-p=\\frac45$ を掛け忘れた誤り、$2\\sqrt2$ は $np^2$ を計算した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"確率変数 $X$ が正規分布 $N(50,\\ 10^2)$ に従うとき、$P(X\\ge65)$ を求めよ。ただし、標準正規分布に従う $Z$ について $P(0\\le Z\\le1.5)=0.4332$ とする。","c":["$0.0668$","$0.4332$","$0.9332$","$0.5668$"],"a":0,"e":"$Z=\\frac{X-50}{10}$ とおくと $X\\ge65$ は $Z\\ge1.5$。よって $0.5-0.4332=0.0668$。$0.4332$ は $0.5$ から引き忘れ、$0.9332$ は $0.5$ を足した誤り（$P(Z\\le1.5)$）、$0.5668$ は $1$ から引いた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"母平均 $60$、母標準偏差 $12$ の母集団から大きさ $36$ の無作為標本を抽出する。標本平均 $\\overline{X}$ の期待値と標準偏差の組を求めよ。","c":["期待値 $60$、標準偏差 $2$","期待値 $60$、標準偏差 $12$","期待値 $60$、標準偏差 $\\frac13$","期待値 $60$、標準偏差 $4$"],"a":0,"e":"$E(\\overline{X})=60$、$\\sigma(\\overline{X})=\\frac{12}{\\sqrt{36}}=2$。$12$ は $\\sqrt{n}$ で割り忘れた誤り、$\\frac13$ は $\\sqrt{n}$ でなく $n$ で割った誤り、$4$ は分散 $\\frac{144}{36}$ を標準偏差とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"連続型確率変数 $X$ の確率密度関数が $f(x)=ax\\ (0\\le x\\le3)$ である（$a$ は正の定数）。$a$ の値を求めよ。","c":["$\\frac29$","$\\frac19$","$\\frac13$","$\\frac92$"],"a":0,"e":"全確率が $1$ なので $\\int_0^3 ax\\,dx=\\frac92a=1$、$a=\\frac29$。$\\frac19$ は $\\frac{x^2}{2}$ の $\\frac12$ を落とした誤り、$\\frac13$ は $f(3)=1$ とした誤り、$\\frac92$ は $\\frac92a=1$ を解くときに逆数をとり忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"tokei","q":"確率変数 $X$ が正規分布 $N(m,\\ \\sigma^2)$ に従うとき、次の記述のうち正しいものを選べ。","c":["$X$ の分布曲線は、直線 $x=m$ に関して対称である","$\\sigma$ を大きくすると、分布曲線の山は高くなる","$P(X\\le m)$ の値は、$\\sigma$ によって変わる","$2X$ は、正規分布 $N(2m,\\ 2\\sigma^2)$ に従う"],"a":0,"e":"正規分布の曲線は $x=m$ で最大となり左右対称。$\\sigma$ が大きいほど山は低く横に広がる。対称性から $P(X\\le m)$ はつねに $0.5$。$2X$ の分散は $2^2\\sigma^2$ なので $N(2m,\\ 4\\sigma^2)$ に従う。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"$1$ 枚の硬貨を $400$ 回投げるとき、表の出る回数を $X$ とする。$X$ の分布を正規分布で近似して（連続性の補正は行わない）、$P(X\\ge220)$ の値を求めよ。ただし、標準正規分布に従う $Z$ について $P(0\\le Z\\le1)=0.3413,\\ P(0\\le Z\\le2)=0.4772$ とする。","c":["$0.0228$","$0.4772$","$0.9772$","$0.1587$"],"a":0,"e":"$E(X)=200$、$\\sigma(X)=\\sqrt{400\\cdot\\frac12\\cdot\\frac12}=10$。$Z=\\frac{220-200}{10}=2$ より $0.5-0.4772=0.0228$。$0.4772$ は $0.5$ から引き忘れ、$0.9772$ は $P(Z\\le2)$、$0.1587$ は $\\sigma=\\sqrt{400}=20$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"母標準偏差が $10$ である母集団から大きさ $100$ の無作為標本を抽出したところ、標本平均は $52.0$ であった。母平均 $m$ に対する信頼度 $95\\%$ の信頼区間を求めよ。ただし、標準正規分布に従う $Z$ について $P(|Z|\\le1.96)=0.95$ とする。","c":["$50.04\\le m\\le53.96$","$51.80\\le m\\le52.20$","$51.02\\le m\\le52.98$","$32.40\\le m\\le71.60$"],"a":0,"e":"$1.96\\cdot\\frac{10}{\\sqrt{100}}=1.96$ なので $52.0\\pm1.96$。$51.80$ からの区間は $\\sqrt{n}$ でなく $n$ で割った誤り、$51.02$ からの区間は $1.96$ を半分にした誤り、$32.40$ からの区間は $\\sqrt{n}$ で割り忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"ある町で無作為に選んだ $400$ 人のうち $144$ 人が、ある地域行事を知っていた。町全体で行事を知っている人の母比率 $p$ に対する信頼度 $95\\%$ の信頼区間を求めよ。ただし $P(|Z|\\le1.96)=0.95$ とし、小数第 $4$ 位を四捨五入せよ。","c":["$0.313\\le p\\le0.407$","$0.358\\le p\\le0.362$","$0.301\\le p\\le0.419$","$0.282\\le p\\le0.438$"],"a":0,"e":"標本比率は $0.36$。$\\sqrt{\\frac{0.36\\cdot0.64}{400}}=0.024$、$1.96\\cdot0.024\\fallingdotseq0.047$ より $0.313\\le p\\le0.407$。$0.358$ からの区間はルートの外で $400$ で割った誤り、$0.301$ からは $0.64$ の掛け忘れ、$0.282$ からは $n$ を $144$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"$1$ 枚の硬貨を $100$ 回投げたところ、表が $61$ 回出た。この硬貨は表と裏の出やすさに偏りがあるといえるか、有意水準 $5\\%$ で仮説検定を行う。表の回数の分布は正規分布で近似し、$P(|Z|\\le1.96)=0.95,\\ P(|Z|\\le2.58)=0.99$ とする。正しい判断を選べ。","c":["$Z=2.2$ で $|Z|>1.96$ だから、偏りがあるといえる","$Z=2.2$ で $|Z|<2.58$ だから、偏りがあるとはいえない","$Z=1.1$ で $|Z|\\le1.96$ だから、偏りがあるとはいえない","$Z=0.44$ で $|Z|\\le1.96$ だから、偏りがあるとはいえない"],"a":0,"e":"帰無仮説「表の出る確率は $\\frac12$」のもとで平均 $50$、標準偏差 $\\sqrt{100\\cdot\\frac12\\cdot\\frac12}=5$。$Z=\\frac{61-50}{5}=2.2$ は棄却域 $|Z|\\ge1.96$ に入るので、偏りがあるといえる。$2.58$ は有意水準 $1\\%$ の値、$Z=1.1$ は標準偏差を $\\sqrt{100}$ とした誤り、$Z=0.44$ は分散で割った誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"確率変数 $X,\\ Y$ は互いに独立で、$E(X)=3,\\ V(X)=2,\\ E(Y)=-1,\\ V(Y)=5$ である。$2X-Y$ の期待値と分散の組を求めよ。","c":["期待値 $7$、分散 $13$","期待値 $7$、分散 $3$","期待値 $7$、分散 $9$","期待値 $5$、分散 $13$"],"a":0,"e":"$E(2X-Y)=2\\cdot3-(-1)=7$。独立なので $V(2X-Y)=2^2\\cdot2+(-1)^2\\cdot5=13$。分散 $3$ は $V(Y)$ を引いた誤り、分散 $9$ は係数 $2$ を $2$ 乗し忘れた誤り、期待値 $5$ は $-(-1)$ の符号の誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"母標準偏差が分かっている母集団の母平均 $m$ を、標本平均を用いて推定する。次の記述のうち正しいものを選べ。","c":["標本の大きさを $4$ 倍にすると、信頼度 $95\\%$ の信頼区間の幅は $\\frac12$ 倍になる","標本の大きさを $4$ 倍にすると、信頼度 $95\\%$ の信頼区間の幅は $\\frac14$ 倍になる","標本の大きさを変えずに信頼度を $99\\%$ に上げると、信頼区間の幅は狭くなる","同じ方法で信頼度 $95\\%$ の信頼区間を何回作っても、そのすべてが $m$ を含む"],"a":0,"e":"幅は $2\\cdot1.96\\cdot\\frac{\\sigma}{\\sqrt n}$ で $\\sqrt n$ に反比例するので、$n$ を $4$ 倍にすると $\\frac12$ 倍。$\\frac14$ 倍はルートの見落とし。信頼度を上げると $1.96$ より大きい値を使うので幅は広がる。作った区間のうち約 $95\\%$ が $m$ を含むという意味である。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"ある試験の得点 $X$ は正規分布 $N(55,\\ 15^2)$ に従うとみなせる。受験者 $1000$ 人のうち、$73$ 点以上の人はおよそ何人か。ただし、標準正規分布に従う $Z$ について $P(0\\le Z\\le1.2)=0.3849$ とする。","c":["約 $115$ 人","約 $385$ 人","約 $885$ 人","約 $615$ 人"],"a":0,"e":"$Z=\\frac{73-55}{15}=1.2$。$P(X\\ge73)=0.5-0.3849=0.1151$ より約 $115$ 人。$385$ 人は $0.5$ から引き忘れ、$885$ 人は $0.5$ を足した誤り（$73$ 点以下の割合）、$615$ 人は $1$ から引いた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"tokei","q":"母標準偏差が $12$ の母集団について、母平均を信頼度 $95\\%$ で推定するとき、信頼区間 $\\overline{X}-1.96\\cdot\\frac{12}{\\sqrt n}\\le m\\le\\overline{X}+1.96\\cdot\\frac{12}{\\sqrt n}$ の幅を $4$ 以下にしたい。標本の大きさ $n$ の最小値を求めよ。","c":["$139$","$35$","$12$","$138$"],"a":0,"e":"幅は $2\\cdot1.96\\cdot\\frac{12}{\\sqrt n}\\le4$ より $\\sqrt n\\ge11.76$、$n\\ge138.2976$ なので最小の $n$ は $139$。$35$ は幅を片側の $1.96\\cdot\\frac{12}{\\sqrt n}$ とした誤り、$12$ は $\\sqrt n$ の条件のまま答えた誤り、$138$ は小数を切り捨てた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"tokei","q":"従来の薬の有効率は $60\\%$ である。新しい薬を $150$ 人に使ったところ、$101$ 人に効果があった。新しい薬の有効率は従来より高いといえるか、有意水準 $5\\%$ の片側検定で判断する。人数の分布は正規分布で近似し、標準正規分布に従う $Z$ について $P(Z\\ge1.64)=0.05,\\ P(|Z|\\le1.96)=0.95$ とする。正しい判断を選べ。","c":["$Z\\fallingdotseq1.83$ で $Z\\ge1.64$ だから、高いといえる","$Z\\fallingdotseq1.83$ で $Z<1.96$ だから、高いとはいえない","$Z\\fallingdotseq0.31$ で $Z<1.64$ だから、高いとはいえない","$Z\\fallingdotseq0.90$ で $Z<1.64$ だから、高いとはいえない"],"a":0,"e":"平均 $90$、標準偏差 $\\sqrt{150\\cdot0.6\\cdot0.4}=6$。$Z=\\frac{101-90}{6}\\fallingdotseq1.83$ は棄却域 $Z\\ge1.64$ に入るので、高いといえる。$1.96$ と比べるのは両側検定との混同、$Z\\fallingdotseq0.31$ は分散 $36$ で割った誤り、$Z\\fallingdotseq0.90$ は $0.6\\cdot0.4$ を掛け忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"tokei","q":"連続型確率変数 $X$ の確率密度関数が $f(x)=\\frac38x^2\\ (0\\le x\\le2)$ である。$X$ の分散 $V(X)$ を求めよ。","c":["$\\frac{3}{20}$","$\\frac{12}{5}$","$\\frac{9}{10}$","$\\frac34$"],"a":0,"e":"積分して $E(X)=\\frac32$、$E(X^2)=\\frac{12}{5}$ より $V(X)=\\frac{12}{5}-\\frac94=\\frac{3}{20}$。$\\frac{12}{5}$ は $\\{E(X)\\}^2$ の引き忘れ、$\\frac{9}{10}$ は $E(X)$ を $2$ 乗せず引いた誤り、$\\frac34$ は $x^4$ を積分して $\\frac{x^5}{4}$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"tokei","q":"母平均 $170$、母標準偏差 $10$ の母集団から大きさ $25$ の無作為標本を抽出する。標本平均 $\\overline{X}$ について $P(168\\le\\overline{X}\\le172.5)$ の値を求めよ。ただし、標準正規分布に従う $Z$ について $P(0\\le Z\\le1)=0.3413,\\ P(0\\le Z\\le1.25)=0.3944$ とする。","c":["$0.7357$","$0.0531$","$0.8944$","$0.5531$"],"a":0,"e":"$\\sigma(\\overline{X})=\\frac{10}{\\sqrt{25}}=2$ で、範囲は $-1\\le Z\\le1.25$。よって $0.3413+0.3944=0.7357$。$0.0531$ は負の側を引いた誤り、$0.8944$ は下側を限りなく小さい値まで含めた誤り、$0.5531$ は $P(-1\\le Z\\le0)$ を $0.5-0.3413$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"vector","q":"$\\vec a=(2,\\,-1),\\ \\vec b=(-3,\\,4)$ のとき、$2\\vec a-3\\vec b$ を成分で表せ。","c":["$(13,\\,-14)$","$(-5,\\,10)$","$(13,\\,10)$","$(-5,\\,-14)$"],"a":0,"e":"$2\\vec a=(4,\\,-2)$、$3\\vec b=(-9,\\,12)$ より $2\\vec a-3\\vec b=(13,\\,-14)$。$(-5,\\,10)$ は $2\\vec a+3\\vec b$ を計算した誤り、$(13,\\,10)$ は $y$ 成分の符号の誤り、$(-5,\\,-14)$ は $x$ 成分で $-(-9)$ の符号を誤った誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$\\vec a=(-6,\\,8)$ と同じ向きの単位ベクトルを求めよ。","c":["$\\left(-\\frac35,\\,\\frac45\\right)$","$\\left(\\frac35,\\,-\\frac45\\right)$","$\\left(-\\frac{3}{50},\\,\\frac{2}{25}\\right)$","$\\left(-\\frac37,\\,\\frac47\\right)$"],"a":0,"e":"$|\\vec a|=\\sqrt{36+64}=10$ なので $\\frac{1}{10}\\vec a$。$\\left(\\frac35,\\,-\\frac45\\right)$ は逆向き、$\\left(-\\frac{3}{50},\\,\\frac{2}{25}\\right)$ は $|\\vec a|^2=100$ で割った誤り、$\\left(-\\frac37,\\,\\frac47\\right)$ は大きさを $6+8=14$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$\\vec a=(2,\\,-3),\\ \\vec b=(4,\\,1)$ のとき、内積 $\\vec a\\cdot\\vec b$ を求めよ。","c":["$5$","$-10$","$11$","$-2$"],"a":0,"e":"$\\vec a\\cdot\\vec b=2\\cdot4+(-3)\\cdot1=5$。$-10$ は $x$ 成分と $y$ 成分をたすきに掛けた誤り、$11$ は $y$ 成分の積の符号の誤り、$-2$ は同じベクトルの $x$ 成分と $y$ 成分を掛けて足した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$\\vec a=(2,\\,x),\\ \\vec b=(3,\\,-6)$ が平行となるような $x$ の値を求めよ。","c":["$x=-4$","$x=4$","$x=1$","$x=-1$"],"a":0,"e":"平行条件 $2\\cdot(-6)-x\\cdot3=0$ より $x=-4$。$x=4$ は符号の誤り、$x=1$ は垂直条件 $2\\cdot3+x\\cdot(-6)=0$ と取り違えた誤り、$x=-1$ は比を $\\frac{2}{-6}=\\frac{x}{3}$ と対応を誤った誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$2$ 点 $\\mathrm{A}(\\vec a),\\ \\mathrm{B}(\\vec b)$ に対し、線分 $\\mathrm{AB}$ を $3:1$ に外分する点 $\\mathrm{P}$ の位置ベクトルを求めよ。","c":["$\\frac{-\\vec a+3\\vec b}{2}$","$\\frac{\\vec a+3\\vec b}{4}$","$\\frac{-3\\vec a+\\vec b}{2}$","$\\frac{\\vec a-3\\vec b}{2}$"],"a":0,"e":"$m:n$ に外分する点は $\\frac{-n\\vec a+m\\vec b}{m-n}$ で、$m=3,\\ n=1$ より $\\frac{-\\vec a+3\\vec b}{2}$。$\\frac{\\vec a+3\\vec b}{4}$ は内分と混同、$\\frac{-3\\vec a+\\vec b}{2}$ は掛ける相手を逆にした誤り、$\\frac{\\vec a-3\\vec b}{2}$ は分母を $n-m$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$3$ 点 $\\mathrm{A}(1,\\,2),\\ \\mathrm{B}(4,\\,-1),\\ \\mathrm{C}(-2,\\,8)$ を頂点とする $\\triangle\\mathrm{ABC}$ の重心の座標を求めよ。","c":["$(1,\\,3)$","$\\left(\\frac32,\\,\\frac92\\right)$","$(3,\\,9)$","$\\left(1,\\,\\frac{11}{3}\\right)$"],"a":0,"e":"重心は $\\left(\\frac{1+4-2}{3},\\,\\frac{2-1+8}{3}\\right)=(1,\\,3)$。$\\left(\\frac32,\\,\\frac92\\right)$ は $2$ で割った誤り、$(3,\\,9)$ は $3$ で割り忘れた誤り、$\\left(1,\\,\\frac{11}{3}\\right)$ は $y$ 座標で $-1$ を $+1$ とした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$\\vec a=(1,\\,-2,\\,2),\\ \\vec b=(2,\\,1,\\,-2)$ のとき、$|\\vec a+\\vec b|$ を求めよ。","c":["$\\sqrt{10}$","$6$","$\\sqrt{26}$","$10$"],"a":0,"e":"$\\vec a+\\vec b=(3,\\,-1,\\,0)$ より $|\\vec a+\\vec b|=\\sqrt{9+1+0}=\\sqrt{10}$。$6$ は $|\\vec a|+|\\vec b|=3+3$ とした誤り、$\\sqrt{26}$ は $z$ 成分を $2+2=4$ とした符号の誤り、$10$ はルートの付け忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$2$ 点 $\\mathrm{A}(1,\\,0,\\,3),\\ \\mathrm{B}(4,\\,6,\\,-3)$ を結ぶ線分 $\\mathrm{AB}$ を $1:2$ に内分する点の座標を求めよ。","c":["$(2,\\,2,\\,1)$","$(3,\\,4,\\,-1)$","$(2,\\,2,\\,3)$","$\\left(3,\\,3,\\,\\frac32\\right)$"],"a":0,"e":"$\\left(\\frac{2+4}{3},\\,\\frac{0+6}{3},\\,\\frac{6-3}{3}\\right)=(2,\\,2,\\,1)$。$(3,\\,4,\\,-1)$ は係数を逆にした誤り、$(2,\\,2,\\,3)$ は $z$ 座標で $-3$ を $+3$ とした誤り、$\\left(3,\\,3,\\,\\frac32\\right)$ は $2$ で割った誤り。","p":"次の問いに答えなさい。","m":"難易度 ★☆☆ 基礎"},{"g":"vector","q":"$|\\vec a|=2,\\ |\\vec b|=3,\\ |\\vec a-\\vec b|=\\sqrt7$ のとき、内積 $\\vec a\\cdot\\vec b$ を求めよ。","c":["$3$","$6$","$-3$","$-1$"],"a":0,"e":"$|\\vec a-\\vec b|^2=|\\vec a|^2-2\\vec a\\cdot\\vec b+|\\vec b|^2$ より $7=4-2\\vec a\\cdot\\vec b+9$、$\\vec a\\cdot\\vec b=3$。$6$ は係数 $2$ を落とした誤り、$-3$ は符号の誤り、$-1$ は $|\\vec a|^2,\\ |\\vec b|^2$ を $2,\\ 3$ のまま計算した誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$\\triangle\\mathrm{OAB}$ において $\\overrightarrow{\\mathrm{OA}}=\\vec a,\\ \\overrightarrow{\\mathrm{OB}}=\\vec b$ とする。辺 $\\mathrm{OA}$ を $2:1$ に内分する点を $\\mathrm{C}$、辺 $\\mathrm{OB}$ の中点を $\\mathrm{D}$ とし、線分 $\\mathrm{AD}$ と $\\mathrm{BC}$ の交点を $\\mathrm{P}$ とする。$\\overrightarrow{\\mathrm{OP}}$ を $\\vec a,\\ \\vec b$ で表せ。","c":["$\\frac12\\vec a+\\frac14\\vec b$","$\\frac14\\vec a+\\frac12\\vec b$","$\\frac15\\vec a+\\frac25\\vec b$","$\\frac13\\vec a+\\frac13\\vec b$"],"a":0,"e":"P を AD 上、BC 上の点として $(1-s)\\vec a+\\frac{s}{2}\\vec b=\\frac{2t}{3}\\vec a+(1-t)\\vec b$ の係数を比べ $s=\\frac12$。係数を逆にしたもの、C を $1:2$ の点とした $\\frac15\\vec a+\\frac25\\vec b$、重心と混同した $\\frac13\\vec a+\\frac13\\vec b$ は誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$\\vec a=(1,\\,1,\\,0),\\ \\vec b=(0,\\,1,\\,1)$ の両方に垂直な単位ベクトルのうち、$x$ 成分が正であるものを求めよ。","c":["$\\left(\\frac{1}{\\sqrt3},\\,-\\frac{1}{\\sqrt3},\\,\\frac{1}{\\sqrt3}\\right)$","$\\left(\\frac{1}{\\sqrt3},\\,\\frac{1}{\\sqrt3},\\,-\\frac{1}{\\sqrt3}\\right)$","$\\left(\\frac{1}{\\sqrt3},\\,-\\frac{1}{\\sqrt3},\\,-\\frac{1}{\\sqrt3}\\right)$","$\\left(\\frac{1}{\\sqrt2},\\,-\\frac{1}{\\sqrt2},\\,0\\right)$"],"a":0,"e":"$(x,\\,y,\\,z)$ とおくと $x+y=0,\\ y+z=0$ より $(k,\\,-k,\\,k)$ の形。大きさ $1$、$x>0$ より $k=\\frac{1}{\\sqrt3}$。$(k,\\,k,\\,-k)$ は $x+y=0$ を $y=x$ とした誤り、$(k,\\,-k,\\,-k)$ は $y+z=0$ を $y=z$ とした誤り、$z$ 成分が $0$ のものは $\\vec a$ にしか垂直でない。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$\\overrightarrow{\\mathrm{OA}}=(3,\\,1),\\ \\overrightarrow{\\mathrm{OB}}=(1,\\,2)$ のとき、$\\triangle\\mathrm{OAB}$ の面積を求めよ。","c":["$\\frac52$","$5$","$\\frac72$","$\\frac{3\\sqrt5}{2}$"],"a":0,"e":"$S=\\frac12|3\\cdot2-1\\cdot1|=\\frac52$。$5$ は $\\frac12$ の掛け忘れ、$\\frac72$ は差でなく和 $3\\cdot2+1\\cdot1$ とした誤り、$\\frac{3\\sqrt5}{2}$ は $\\frac12\\sqrt{|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2}$ で内積を $2$ 乗し忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$\\vec a,\\ \\vec b,\\ \\vec c$ は平面上のベクトルとする。次の記述のうち、つねに正しいものを選べ。","c":["$\\vec a\\ne\\vec 0,\\ \\vec b\\ne\\vec 0$ で $\\vec a\\cdot\\vec b<0$ ならば、なす角は $90^\\circ$ より大きい","$\\vec a\\cdot\\vec b=0$ ならば、$\\vec a=\\vec 0$ または $\\vec b=\\vec 0$ である","$\\vec a,\\ \\vec b$ の向きによらず、$|\\vec a+\\vec b|=|\\vec a|+|\\vec b|$ である","$\\vec a\\ne\\vec 0$ で $\\vec a\\cdot\\vec b=\\vec a\\cdot\\vec c$ ならば、$\\vec b=\\vec c$ である"],"a":0,"e":"$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta<0$ なら $\\cos\\theta<0$ で $\\theta>90^\\circ$。$\\vec 0$ でなくても垂直なら内積は $0$。$|\\vec a+\\vec b|=|\\vec a|+|\\vec b|$ は同じ向きのときだけ。$\\vec a$ と $\\vec b-\\vec c$ が垂直なら $\\vec b\\ne\\vec c$ でも内積は等しい。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$|\\vec a|=1,\\ |\\vec b|=2$ で、$\\vec a$ と $\\vec b$ のなす角が $60^\\circ$ のとき、$|2\\vec a-\\vec b|$ を次のように求めた。（ア）$\\vec a\\cdot\\vec b=1\\cdot2\\cos60^\\circ=1$ （イ）$|2\\vec a-\\vec b|^2=4|\\vec a|^2-2\\vec a\\cdot\\vec b+|\\vec b|^2$ （ウ）$=4-2+4=6$ （エ）よって $|2\\vec a-\\vec b|=\\sqrt6$ 最初に誤りを含むのはどれか。","c":["（イ）","（ア）","（ウ）","（エ）"],"a":0,"e":"正しくは $|2\\vec a-\\vec b|^2=4|\\vec a|^2-4\\vec a\\cdot\\vec b+|\\vec b|^2$ で、（イ）は係数 $4$ を $2$ にしている。正しい値は $4-4+4=4$ より $2$。（ア）は正しく、（ウ）（エ）は（イ）の式に従った計算としては合っている。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$3$ 点 $\\mathrm{A}(1,\\,2),\\ \\mathrm{B}(3,\\,5),\\ \\mathrm{C}(x,\\,11)$ が一直線上にあるような $x$ の値を求めよ。","c":["$x=7$","$x=6$","$x=\\frac{22}{3}$","$x=\\frac{29}{2}$"],"a":0,"e":"AC と AB が平行なので $(x-1,\\,9)=k(2,\\,3)$、$k=3$ で $x=7$。$x=6$ は最後に $1$ を足し忘れた誤り、$\\frac{22}{3}$ は OC と AB を平行とした誤り、$\\frac{29}{2}$ は成分の対応を逆にした誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$2$ 点 $\\mathrm{A}(1,\\,3),\\ \\mathrm{B}(5,\\,-1)$ の位置ベクトルを $\\vec a,\\ \\vec b$ とする。ベクトル方程式 $(\\vec p-\\vec a)\\cdot(\\vec p-\\vec b)=0$ で表される円の中心と半径を求めよ。","c":["中心 $(3,\\,1)$、半径 $2\\sqrt2$","中心 $(3,\\,1)$、半径 $4\\sqrt2$","中心 $(2,\\,-2)$、半径 $2\\sqrt2$","中心 $(3,\\,1)$、半径 $8$"],"a":0,"e":"線分 $\\mathrm{AB}$ を直径とする円で、中心は中点 $(3,\\,1)$、$\\mathrm{AB}=\\sqrt{16+16}=4\\sqrt2$ より半径 $2\\sqrt2$。半径 $4\\sqrt2$ は直径と取り違え、中心 $(2,\\,-2)$ は $\\frac{\\vec b-\\vec a}{2}$ とした誤り、半径 $8$ は半径の $2$ 乗を答えた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★☆ 標準"},{"g":"vector","q":"$\\vec a=(3,\\,4),\\ \\vec b=(1,\\,-1)$ とする。実数 $t$ を変化させるとき、$|\\vec a+t\\vec b|$ の最小値と、そのときの $t$ の値の組を求めよ。","c":["$t=\\frac12$ のとき最小値 $\\frac{7\\sqrt2}{2}$","$t=-\\frac12$ のとき最小値 $\\frac{7\\sqrt2}{2}$","$t=\\frac12$ のとき最小値 $\\frac{49}{2}$","$t=\\frac12$ のとき最小値 $\\frac{3\\sqrt{11}}{2}$"],"a":0,"e":"$|\\vec a+t\\vec b|^2=2\\left(t-\\frac12\\right)^2+\\frac{49}{2}$ より最小値は $\\frac{7\\sqrt2}{2}$。$t=-\\frac12$ は内積 $\\vec a\\cdot\\vec b=-1$ の符号の誤り、$\\frac{49}{2}$ はルートの付け忘れ、$\\frac{3\\sqrt{11}}{2}$ は平方完成で $\\frac14$ に $2$ を掛け忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"vector","q":"四面体 $\\mathrm{OABC}$ において $\\overrightarrow{\\mathrm{OA}}=\\vec a,\\ \\overrightarrow{\\mathrm{OB}}=\\vec b,\\ \\overrightarrow{\\mathrm{OC}}=\\vec c$ とする。辺 $\\mathrm{OA}$ の中点を $\\mathrm{M}$、辺 $\\mathrm{BC}$ を $1:2$ に内分する点を $\\mathrm{N}$、線分 $\\mathrm{MN}$ の中点を $\\mathrm{P}$ とする。直線 $\\mathrm{OP}$ と平面 $\\mathrm{ABC}$ の交点を $\\mathrm{Q}$ とするとき、$\\overrightarrow{\\mathrm{OQ}}$ を求めよ。","c":["$\\frac13\\vec a+\\frac49\\vec b+\\frac29\\vec c$","$\\frac{3}{16}\\vec a+\\frac14\\vec b+\\frac18\\vec c$","$\\frac13\\vec a+\\frac29\\vec b+\\frac49\\vec c$","$\\frac14\\vec a+\\frac13\\vec b+\\frac16\\vec c$"],"a":0,"e":"$\\overrightarrow{\\mathrm{OP}}=\\frac14\\vec a+\\frac13\\vec b+\\frac16\\vec c$ を、係数の和が $1$ になるよう $\\frac43$ 倍した点が Q。$\\frac{3}{16}\\vec a$ で始まるものは $\\frac34$ 倍した誤り、$\\frac29\\vec b$ を含むものは N の比の取り違え、OP のままのものは交点の条件の使い忘れ。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"vector","q":"$\\triangle\\mathrm{OAB}$ において $\\overrightarrow{\\mathrm{OA}}=\\vec a,\\ \\overrightarrow{\\mathrm{OB}}=\\vec b$、$|\\vec a|=3,\\ |\\vec b|=2,\\ \\vec a\\cdot\\vec b=2$ とする。$\\triangle\\mathrm{OAB}$ の垂心を $\\mathrm{H}$ とするとき、$\\overrightarrow{\\mathrm{OH}}$ を $\\vec a,\\ \\vec b$ で表せ。","c":["$\\frac18\\vec a+\\frac{7}{16}\\vec b$","$\\frac{7}{16}\\vec a+\\frac18\\vec b$","$\\frac12\\vec a+\\frac14\\vec b$","$-\\frac18\\vec a+\\frac{9}{16}\\vec b$"],"a":0,"e":"$\\overrightarrow{\\mathrm{OH}}=s\\vec a+t\\vec b$ とする。AH と OB が垂直だから $2s+4t=2$、BH と OA が垂直だから $9s+2t=2$。よって $s=\\frac18,\\ t=\\frac{7}{16}$。$\\frac12\\vec a+\\frac14\\vec b$ は $|\\vec a|^2$ を $3$ とした誤り、係数が逆のものは $s,\\ t$ の取り違え。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"},{"g":"vector","q":"$4$ 点 $\\mathrm{A}(1,\\,0,\\,0),\\ \\mathrm{B}(0,\\,2,\\,0),\\ \\mathrm{C}(0,\\,0,\\,3),\\ \\mathrm{P}(x,\\,1,\\,1)$ が同じ平面上にあるような $x$ の値を求めよ。","c":["$x=\\frac16$","$x=\\frac{11}{6}$","$x=-4$","$x=-\\frac56$"],"a":0,"e":"AP を AB, AC で表し $(x-1,\\,1,\\,1)=(-s-t,\\,2s,\\,3t)$ とおくと $s=\\frac12,\\ t=\\frac13$、$x=\\frac16$。$\\frac{11}{6}$ は $-s-t$ の符号の誤り、$-4$ は $s=2,\\ t=3$ とした誤り、$-\\frac56$ は $x-1$ の $1$ を足し忘れた誤り。","p":"次の問いに答えなさい。","m":"難易度 ★★★ 発展"}];
+  var GUIDES = {"shiki2":"## 式と証明・複素数の要点\n\n### 1. 二項定理\n$$(a+b)^n=\\sum_{r=0}^{n}{}_n\\mathrm{C}_r\\,a^{n-r}b^r$$\n一般項 ${}_n\\mathrm{C}_r\\,a^{n-r}b^r$ を書き、**文字の指数だけを先にそろえて $r$ を決める**のが基本です。$b$ が $-2$ のような負の数や係数付きのときは、$(-2)^r$ のように**係数ごと $r$ 乗**します。\n\n### 2. 恒等式\n「すべての $x$ で成り立つ等式」。係数比較法か、数値代入法（代入後に必要十分の確認）で定数を決めます。\n\n### 3. 相加平均と相乗平均\n$a>0,\\ b>0$ のとき\n$$a+b\\ge2\\sqrt{ab}$$\n等号は $a=b$ のときに成り立ちます。\n使ったら**等号が成り立つ $x$ が実際にあるか**を必ず確かめます。2か所で別々に使うと、等号が同時に成り立たず最小値を取り違えます。\n\n### 4. 複素数\n$i^2=-1$。分母に $i$ があれば**共役な複素数**を分母・分子に掛けます。$a<0,\\ b<0$ のとき $\\sqrt{a}\\sqrt{b}=\\sqrt{ab}$ は成り立ちません。先に $\\sqrt{-3}=\\sqrt{3}\\,i$ と直してから計算します。\n\n### 5. 解と係数の関係・剰余の定理・因数定理\n$ax^2+bx+c=0$ の2つの解を $\\alpha,\\,\\beta$ とすると\n$$\\alpha+\\beta=-\\frac{b}{a},\\qquad \\alpha\\beta=\\frac{c}{a}$$\n- 剰余の定理：$P(x)$ を $x-k$ で割った余りは $P(k)$\n- 因数定理：$P(k)=0 \\iff P(x)$ は $x-k$ で割り切れる\n- 2次式で割った余りは $ax+b$ とおく\n\n### 例題1\n$P(x)$ を $x-2$ で割ると余り $5$、$x+1$ で割ると余り $-1$ のとき、$(x-2)(x+1)$ で割った余りを求めよ。\n\n**解き方** 余りを $ax+b$ とおくと $P(2)=2a+b=5$、$P(-1)=-a+b=-1$。引いて $3a=6$ より $a=2,\\ b=1$。答えは $2x+1$。\n\n### 例題2\n$x>0$ のとき $3x+\\dfrac{12}{x}$ の最小値を求めよ。\n\n**解き方** $3x+\\dfrac{12}{x}\\ge2\\sqrt{36}=12$。等号は $3x=\\dfrac{12}{x}$ すなわち $x=2$ のときで、最小値は $12$。\n\n### よくある誤り\n- $x+k$ で割った余りを $P(k)$ としてしまう（正しくは $P(-k)$）\n- 二項定理で係数の累乗を忘れる、負の数の符号を落とす\n- $\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta$ の $-2\\alpha\\beta$ を落とす\n- 虚数解の条件で、判別式の不等号の向きや等号の有無を取り違える\n\n### 共通テストでの問われ方\n式変形の手順を示して「どの行が誤りか」を問う形や、条件を満たす式を選ぶ形がよく出ます。一歩ずつ、その変形が成り立つ条件（$a>0$ か、等号は成り立つか）を確かめながら読みましょう。","hoteishiki":"## 図形と方程式の要点\n\n### 1. 点と直線\n- 2点 $(x_1,y_1),(x_2,y_2)$ を結ぶ線分を $m:n$ に内分する点は $\\left(\\dfrac{nx_1+mx_2}{m+n},\\ \\dfrac{ny_1+my_2}{m+n}\\right)$（外分は $n$ を $-n$ に）\n- 2直線が平行 $\\iff$ 傾きが等しい、垂直 $\\iff$ 傾きの積が $-1$\n- 点 $(x_1,y_1)$ と直線 $ax+by+c=0$ の距離\n\n$$d=\\frac{|ax_1+by_1+c|}{\\sqrt{a^2+b^2}}$$\n\n### 2. 円の方程式\n$$(x-a)^2+(y-b)^2=r^2$$\n中心 $(a,b)$、半径 $r$。$x^2+y^2+lx+my+n=0$ の形は**平方完成して中心と半径を読む**。右辺が正でなければ円を表しません。\n\n### 3. 円と直線・円と円\n- 円と直線：中心と直線の距離 $d$ と半径 $r$ を比べる（$d<r$ で2点、$d=r$ で接する、$d>r$ で共有点なし）\n- 円 $x^2+y^2=r^2$ 上の点 $(x_1,y_1)$ における接線は $x_1x+y_1y=r^2$\n- 2円（半径 $r_1>r_2$、中心間の距離 $d$）が2点で交わる条件は $r_1-r_2<d<r_1+r_2$\n\n### 4. 軌跡\n求める点を $\\mathrm{P}(x,y)$ とおき、条件を $x,y$ の式で表します。動く点 $\\mathrm{Q}(s,t)$ があるときは、**$s,t$ を $x,y$ で表して Q の条件式に代入**します。\n\n### 5. 不等式の表す領域\n$y>f(x)$ は曲線の上側、$(x-a)^2+(y-b)^2<r^2$ は円の内部。等号がなければ境界を含みません。$AB<0$ の形は「$A$ と $B$ が異符号」と読みかえます。\n\n### 例題1\n中心 $(1,-2)$ で、直線 $x-2y+5=0$ に接する円の方程式を求めよ。\n\n**解き方** 半径は $\\dfrac{|1+4+5|}{\\sqrt{5}}=\\dfrac{10}{\\sqrt{5}}=2\\sqrt{5}$。よって $(x-1)^2+(y+2)^2=20$。\n\n### 例題2\n2点 $\\mathrm{A}(-1,0),\\ \\mathrm{B}(1,0)$ に対し、$\\mathrm{AP}^2+\\mathrm{BP}^2=10$ を満たす点 P の軌跡を求めよ。\n\n**解き方** $(x+1)^2+y^2+(x-1)^2+y^2=10$ を整理して $x^2+y^2=4$。原点中心、半径 $2$ の円。\n\n### よくある誤り\n- 平方完成で中心の符号を逆にする、半径の $\\sqrt{\\ }$ を忘れる\n- 距離の公式で分母の $\\sqrt{\\ }$ を忘れる\n- 接する場合（等号）を含めるかどうかの判断を誤る\n- 軌跡で、条件を満たさない点（除外点）を確かめない\n\n### 共通テストでの問われ方\n領域に含まれる点を選ぶ問題や、文字を含む直線・円の位置関係を判断する問題がよく出ます。図をかかずに判断するときは、**具体的な点を代入して符号を確かめる**と確実です。","sankaku":"## 三角関数の要点\n\n### 1. 弧度法と扇形\n$180^\\circ=\\pi$。半径 $r$、中心角 $\\theta$ の扇形の弧の長さと面積は\n$$l=r\\theta,\\qquad S=\\frac{1}{2}r^2\\theta$$\n\n### 2. グラフと周期\n$y=a\\sin k(\\theta-p)$ は振幅 $|a|$、周期 $\\dfrac{2\\pi}{|k|}$ で、$\\theta$ 軸方向に $p$ だけ平行移動したグラフ。**$\\theta$ の係数でくくってから**移動量を読みます。\n\n### 3. 加法定理と2倍角\n$$\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta$$\n$$\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta$$\n$$\\tan(\\alpha\\pm\\beta)=\\frac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}$$\n$\\cos$ と $\\tan$ の分母は**符号が逆**。2倍角は $\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$、$\\cos2\\alpha=1-2\\sin^2\\alpha=2\\cos^2\\alpha-1$。\n\n### 4. 合成\n$$a\\sin\\theta+b\\cos\\theta=\\sqrt{a^2+b^2}\\,\\sin(\\theta+\\alpha)$$\n$\\alpha$ は点 $(a,b)$ の表す角です。\n\n### 5. 方程式・不等式\n単位円の $x$ 座標が $\\cos\\theta$、$y$ 座標が $\\sin\\theta$。**$\\theta$ の範囲を必ず確認**し、$2\\theta$ などに置きかえたら新しい角の範囲も求め直します。\n\n### 例題1\n$0\\le\\theta<2\\pi$ のとき、$\\sqrt{3}\\sin\\theta-\\cos\\theta=1$ を解け。\n\n**解き方** 合成して $2\\sin\\left(\\theta-\\dfrac{\\pi}{6}\\right)=1$。角の範囲に注意して $\\theta-\\dfrac{\\pi}{6}=\\dfrac{\\pi}{6},\\dfrac{5}{6}\\pi$。よって $\\theta=\\dfrac{\\pi}{3},\\ \\pi$。\n\n### 例題2\n$0\\le\\theta<2\\pi$ のとき、$\\cos2\\theta+\\cos\\theta=0$ を解け。\n\n**解き方** $2\\cos^2\\theta+\\cos\\theta-1=0$ より $(2\\cos\\theta-1)(\\cos\\theta+1)=0$。$\\cos\\theta=\\dfrac{1}{2},\\ -1$ なので $\\theta=\\dfrac{\\pi}{3},\\ \\pi,\\ \\dfrac{5}{3}\\pi$。\n\n### よくある誤り\n- $\\sin$ と $\\cos$、$\\dfrac{\\pi}{6}$ と $\\dfrac{\\pi}{3}$ の値の取り違え\n- 両辺を $\\sin\\theta$ で割り、$\\sin\\theta=0$ の解を落とす\n- 置きかえた角の範囲を考えず、解を落とす\n\n### 共通テストでの問われ方\nグラフの性質（周期・最大値・平行移動）の正誤判断や、置きかえて2次関数の最大・最小に帰着させる問題がよく出ます。","shisu":"## 指数・対数関数の要点\n\n### 1. 指数法則と累乗根\n$a>0$ のとき、$a^m a^n=a^{m+n}$、$(a^m)^n=a^{mn}$、$a^{-n}=\\frac{1}{a^n}$、$\\sqrt[n]{a^m}=a^{\\frac{m}{n}}$。\n**底をそろえてから指数を計算する**のが基本です。$4=2^2$、$8=2^3$、$27=3^3$ などはすぐ書けるようにしましょう。\n\n### 2. 対数の計算\n$a^p=M \\iff p=\\log_a M$（$a>0,\\ a\\ne1,\\ M>0$）。\n$$\\log_a MN=\\log_a M+\\log_a N,\\quad \\log_a\\frac{M}{N}=\\log_a M-\\log_a N,\\quad \\log_a M^r=r\\log_a M$$\n底の変換公式（$c>0,\\ c\\ne1$）\n$$\\log_a b=\\frac{\\log_c b}{\\log_c a}$$\n\n### 3. グラフと大小比較\n$y=a^x$ と $y=\\log_a x$ は、**$a>1$ なら増加、$0<a<1$ なら減少**します。$y=a^x$ は点 $(0,1)$、$y=\\log_a x$ は点 $(1,0)$ を通ります。\n大小比較は「底をそろえる」「累乗して根号を外す」のどちらかで行います。\n\n### 4. 方程式・不等式\n- $a^x$ を含む式は $t=a^x\\ (t>0)$ とおいて2次方程式に直す\n- 対数は、まず**真数条件**を書く\n- 底が1より小さいときは、**不等号の向きが変わる**\n\n### 5. 常用対数と桁数\n$N$ が $n$ 桁 $\\iff 10^{n-1}\\le N<10^n \\iff n-1\\le\\log_{10}N<n$。\n小数第 $n$ 位に初めて0でない数字が現れる $\\iff -n\\le\\log_{10}N<-n+1$。\n\n---\n\n### 例題1\n不等式 $\\left(\\frac13\\right)^{x}<9$ を解け。\n\n**解き方** $9=\\left(\\frac13\\right)^{-2}$。底 $\\frac13$ は1より小さいので、向きを変えて $x>-2$。\n\n### 例題2\n$\\log_{10}2=0.3010$ とする。$5^{10}$ は何桁の整数か。\n\n**解き方** $\\log_{10}5=\\log_{10}\\frac{10}{2}=1-0.3010=0.6990$。$\\log_{10}5^{10}=6.990$ なので $10^6<5^{10}<10^7$ で **7桁**。\n\n---\n\n### よくある誤り\n- $\\log_a M-\\log_a N$ を $\\log_a(M-N)$ としてしまう（正しくは商）\n- $2\\log_a 3$ を $\\log_a 6$ としてしまう（正しくは $\\log_a 9$）\n- 真数条件を確かめず、不適な解を残す\n- 底が1より小さいのに、不等号の向きを変え忘れる\n- $\\log_{10}N$ の整数部分をそのまま桁数と答える（1を足す）\n\n### 共通テストでの問われ方\n値の計算だけでなく、「$t=a^x$ とおいたときの $t$ の範囲」「グラフの対称性や増減についての正しい記述」「常用対数の値を与えた桁数」などが出ます。置きかえた文字の範囲を必ず書き、端の値と頂点の両方を確かめる習慣をつけましょう。","bibun":"## 微分法の要点（数学Ⅱ：整式の関数）\n\n### 1. 平均変化率と微分係数\n$x$ が $a$ から $b$ まで変わるときの平均変化率は $\\frac{f(b)-f(a)}{b-a}$。$b$ を $a$ に限りなく近づけた極限が微分係数です。\n$$f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$$\n\n### 2. 導関数\n$$(x^n)'=nx^{n-1},\\quad (c)'=0,\\quad \\{kf(x)+lg(x)\\}'=kf'(x)+lg'(x)$$\n積の形は**展開してから**微分します。\n\n### 3. 接線\n曲線 $y=f(x)$ 上の点 $(a,\\ f(a))$ における接線は\n$$y-f(a)=f'(a)(x-a)$$\n曲線の外の点から引く接線は、**接点を $(t,\\ f(t))$ とおいて**接線の式を作り、通る点を代入して $t$ を求めます。\n\n### 4. 増減と極値\n$f'(x)>0$ の区間で増加、$f'(x)<0$ の区間で減少。$f'(x)$ の符号が**正から負**に変わる点で極大、**負から正**で極小。$f'(a)=0$ でも符号が変わらなければ極値ではありません（例: $f(x)=x^3$ の $x=0$）。\n\n### 5. 最大・最小と方程式の解\n区間での最大・最小は、**極値と区間の端の値**を比べて決めます。方程式 $f(x)=a$ の実数解の個数は、$y=f(x)$ のグラフと直線 $y=a$ の共有点の個数です。\n\n---\n\n### 例題1\n$f(x)=x^3-12x$ の $-3\\le x\\le 3$ における最大値と最小値を求めよ。\n\n**解き方** $f'(x)=3(x+2)(x-2)$。極大値 $f(-2)=16$、極小値 $f(2)=-16$。端の値は $f(-3)=9$、$f(3)=-9$。比べると最大値 $16$、最小値 $-16$。\n\n### 例題2\n方程式 $x^3-12x-k=0$ が異なる3つの実数解をもつ $k$ の範囲を求めよ。\n\n**解き方** $y=x^3-12x$ と $y=k$ の共有点が3個になればよい。極大値 $16$、極小値 $-16$ より $-16<k<16$。\n\n---\n\n### よくある誤り\n- 積 $(2x-1)(x+3)$ を展開せずに、それぞれを微分して掛ける\n- 接線の式で $x-a$ の符号を誤る\n- 極大と極小、極値の $x$ 座標と値を取り違える\n- 最大・最小で区間の端の値を調べ忘れる\n\n### 共通テストでの問われ方\n「増減表を読み取って正しい記述を選ぶ」「$f'(a)=0$ と極値の関係の正誤」「文字定数を含む関数の最大・最小の場合分け」がよく出ます。**$f'(x)$ の符号の変化を増減表に書いてから**判断する習慣をつけましょう。","sekibun":"## 積分法の要点（数学Ⅱ：整式の関数）\n\n### 1. 不定積分\n$F'(x)=f(x)$ のとき $\\int f(x)\\,dx=F(x)+C$（$C$ は積分定数）。\n$$\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\quad(n=0,1,2,\\cdots)$$\n定数 $k$ の不定積分は $kx+C$ です（$0$ ではありません）。\n\n### 2. 定積分\n$$\\int_a^b f(x)\\,dx=\\Big[F(x)\\Big]_a^b=F(b)-F(a)$$\n- $\\int_a^a f(x)\\,dx=0$、$\\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx$\n- $\\int_{-a}^{a}$ では、奇数次の項は $0$、偶数次の項は $2\\int_0^a$\n\n### 3. 面積\n$a\\le x\\le b$ で $f(x)\\ge g(x)$ のとき、面積は $\\int_a^b\\{f(x)-g(x)\\}\\,dx$（**上の式から下の式を引く**）。$x$ 軸より下にある部分は符号を変えます。\n放物線と直線（または2つの放物線）で囲まれた部分では、交点の $x$ 座標を $\\alpha,\\ \\beta$ として\n$$\\int_\\alpha^\\beta (x-\\alpha)(x-\\beta)\\,dx=-\\frac{(\\beta-\\alpha)^3}{6}$$\nを使うと速く計算できます（$x^2$ の係数 $a$ があるときは $|a|$ 倍）。\n\n### 4. 定積分で表された関数\n- $\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)$（$a$ は定数）\n- $\\int_0^1 f(t)\\,dt$ は**定数**なので $k$ とおく\n- $\\int_a^x f(t)\\,dt=g(x)$ に $x=a$ を代入すると $g(a)=0$\n\n---\n\n### 例題1\n放物線 $y=x^2-x$ と直線 $y=x+3$ で囲まれた部分の面積を求めよ。\n\n**解き方** $x^2-2x-3=0$ より $x=-1,3$。$S=\\frac{\\{3-(-1)\\}^3}{6}=\\frac{32}{3}$。\n\n### 例題2\n$f(x)=3x^2+\\int_0^2 f(t)\\,dt$ を満たす $f(x)$ を求めよ。\n\n**解き方** $\\int_0^2 f(t)\\,dt=k$ とおくと $f(x)=3x^2+k$。$k=\\int_0^2(3t^2+k)\\,dt=8+2k$ より $k=-8$。$f(x)=3x^2-8$。\n\n---\n\n### よくある誤り\n- 上端と下端の値を引く順序を逆にする\n- 定数の不定積分を $0$ にする、係数で割り忘れる\n- $x$ 軸より下の部分も、そのまま積分して面積とする\n- $\\frac{1}{6}$ 公式で3乗を2乗にする、$x^2$ の係数を掛け忘れる\n\n### 共通テストでの問われ方\n面積を「どの定積分の式で表すか」を選ぶ問題や、定積分で表された関数の増減を調べる問題がよく出ます。まず**グラフの上下と交点**を確かめてから式を立てましょう。","suretsu":"## 数列の要点\n\n### 1. 等差数列・等比数列\n初項 $a$、公差 $d$ の等差数列と、初項 $a$、公比 $r$ の等比数列の一般項と和は次のとおりです。\n$$a_n=a+(n-1)d,\\qquad S_n=\\frac{n\\{2a+(n-1)d\\}}{2}$$\n$$a_n=ar^{n-1},\\qquad S_n=\\frac{a(r^n-1)}{r-1}\\quad(r\\ne1)$$\n**掛けるのは $n$ ではなく $n-1$**。第 $n$ 項までの和の「項数」を数え間違えないようにします。\n\n### 2. Σ の計算\n$$\\sum_{k=1}^{n}k=\\frac{n(n+1)}{2},\\quad \\sum_{k=1}^{n}k^2=\\frac{n(n+1)(2n+1)}{6},\\quad \\sum_{k=1}^{n}c=nc$$\n定数の和は $c$ ではなく **$nc$**。分数の和は部分分数に分けて、打ち消し合って残る項を確かめます。\n\n### 3. 階差数列と和からの一般項\n階差数列が $b_n$ のとき、$n\\ge2$ で\n$$a_n=a_1+\\sum_{k=1}^{n-1}b_k$$\n和の上端は **$n-1$** です。$S_n$ が与えられたときは $a_1=S_1$、$n\\ge2$ で $a_n=S_n-S_{n-1}$。どちらも最後に **$n=1$ で成り立つか**を確認します。\n\n### 4. 漸化式\n$a_{n+1}=pa_n+q$ は、$\\alpha=p\\alpha+q$ を満たす $\\alpha$ を使って $a_{n+1}-\\alpha=p(a_n-\\alpha)$ と変形します。等比数列になるのは $\\{a_n-\\alpha\\}$ なので、初項は $a_1-\\alpha$ です。\n\n**例題** $a_1=4,\\ a_{n+1}=2a_n-3$ の一般項を求めよ。\n**解き方** $\\alpha=2\\alpha-3$ より $\\alpha=3$。$a_n-3=(4-3)\\cdot2^{n-1}$ なので $a_n=2^{n-1}+3$。$a_2=5$ を代入して確かめます。\n\n### 5. 数学的帰納法\n(i) $n=1$ で成り立つ、(ii) $n=k$ で成り立つと仮定して $n=k+1$ で成り立つ、の2段階で示します。(ii) では**仮定の式が使える形に変形する**のが中心です。\n\n## よくある誤り\n- 一般項で $n-1$ でなく $n$ を掛ける、和で項数を1つずらす\n- $\\sum$ の定数項を $n$ 倍し忘れる\n- 階差数列の和を $k=n$ まで取る、$n=1$ の確認を忘れる\n- 漸化式で初項を $a_1-\\alpha$ にせず $a_1$ のまま使う\n\n## 共通テストでの問われ方\n漸化式を誘導に沿って変形する問題や、数学的帰納法の証明の空欄を埋める問題がよく出ます。求めた一般項に $n=1,\\ 2$ を代入して、与えられた項と一致するかを確かめる習慣をつけると、符号や指数の誤りに気づけます。\n","tokei":"## 統計的な推測の要点\n\n### 1. 確率変数の期待値と分散\n$$E(X)=\\sum x_kp_k,\\qquad V(X)=E(X^2)-\\{E(X)\\}^2$$\n$$E(aX+b)=aE(X)+b,\\qquad V(aX+b)=a^2V(X)$$\n分散には定数 $b$ が効かず、係数は **2乗** して掛けます。$X,\\ Y$ が独立なら $V(X+Y)=V(X)+V(Y)$、$V(X-Y)$ も **足し算** です。\n\n### 2. 二項分布\n$X$ が $B(n,\\ p)$ に従うとき\n$$P(X=r)={}_n\\mathrm{C}_rp^r(1-p)^{n-r},\\quad E(X)=np,\\quad V(X)=np(1-p)$$\n標準偏差は $\\sqrt{np(1-p)}$。$n$ が大きいときは正規分布 $N(np,\\ np(1-p))$ で近似できます。\n\n### 3. 正規分布と標準化\n$X$ が $N(m,\\ \\sigma^2)$ に従うとき、$Z=\\dfrac{X-m}{\\sigma}$ は標準正規分布 $N(0,\\ 1)$ に従います。数表は $P(0\\le Z\\le z)$ の値なので、**$0.5$ から引くのか足すのか**を図をかいて判断します。\n\n**例題** $X$ が $N(40,\\ 8^2)$ に従うとき $P(X\\le28)$ を求めよ。ただし $P(0\\le Z\\le1.5)=0.4332$。\n**解き方** $Z=\\frac{28-40}{8}=-1.5$。対称性より $P(Z\\le-1.5)=0.5-0.4332=0.0668$。\n\n### 4. 標本平均と推定\n母平均 $m$、母標準偏差 $\\sigma$ の母集団から大きさ $n$ の標本をとると、$E(\\overline{X})=m$、$\\sigma(\\overline{X})=\\dfrac{\\sigma}{\\sqrt n}$。信頼度 $95\\%$ の信頼区間は\n$$\\overline{X}-1.96\\cdot\\frac{\\sigma}{\\sqrt n}\\le m\\le\\overline{X}+1.96\\cdot\\frac{\\sigma}{\\sqrt n}$$\n母比率は標本比率 $p_0$ を使い、$\\sigma$ の部分を $\\sqrt{\\dfrac{p_0(1-p_0)}{n}}$ にします。\n\n### 5. 仮説検定\n帰無仮説のもとで $Z$ を計算し、棄却域（両側 $5\\%$ なら $|Z|\\ge1.96$、片側 $5\\%$ なら $Z\\ge1.64$ など）に入れば帰無仮説を棄却します。入らないときは帰無仮説を棄却できず、「主張が正しいとはいえない」と結論します。これは**帰無仮説が正しいと示したわけではない**ことに注意します。\n\n## よくある誤り\n- $\\sqrt n$ で割らない、または $n$ で割る\n- 分散と標準偏差の取り違え\n- 両側検定と片側検定で基準の値を取り違える\n\n## 共通テストでの問われ方\n会話文や資料をもとに、平均・標準偏差を求めて標準化し、数表の値から確率や信頼区間を計算します。検定では結論の言い方を選ぶ問題も出ます。\n","vector":"## ベクトルの要点\n\n### 1. 成分と大きさ\n$\\vec a=(a_1,\\,a_2)$ のとき $|\\vec a|=\\sqrt{a_1^2+a_2^2}$（空間では成分が3つ）。$\\vec a$ と同じ向きの単位ベクトルは $\\dfrac{\\vec a}{|\\vec a|}$ です。\n\n### 2. 内積となす角\n$$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos\\theta=a_1b_1+a_2b_2$$\n$\\vec 0$ でないベクトルについて、垂直 $\\iff\\vec a\\cdot\\vec b=0$、平行 $\\iff a_1b_2-a_2b_1=0$。\n大きさの条件は **2乗して内積で展開** します。\n$$|\\vec a+t\\vec b|^2=|\\vec a|^2+2t\\,\\vec a\\cdot\\vec b+t^2|\\vec b|^2$$\n\n### 3. 位置ベクトル\n線分 $\\mathrm{AB}$ を $m:n$ に内分する点と外分する点は\n$$\\frac{n\\vec a+m\\vec b}{m+n},\\qquad \\frac{-n\\vec a+m\\vec b}{m-n}$$\n**$m$ は $\\vec b$ に、$n$ は $\\vec a$ に掛かる**（遠い方の比を掛ける）ことに注意します。重心は $\\dfrac{\\vec a+\\vec b+\\vec c}{3}$。\n\n### 4. 交点と係数比較\n2直線の交点は、2通りに表して係数を比べます。$\\vec a,\\ \\vec b$ が $\\vec 0$ でなく平行でないとき\n$$s\\vec a+t\\vec b=s'\\vec a+t'\\vec b\\ \\Longrightarrow\\ s=s',\\ t=t'$$\n\n**例題** $\\triangle\\mathrm{OAB}$ で、辺 $\\mathrm{OA}$ の中点を $\\mathrm{C}$、辺 $\\mathrm{OB}$ を $1:2$ に内分する点を $\\mathrm{D}$ とする。$\\mathrm{AD}$ と $\\mathrm{BC}$ の交点を $\\mathrm{P}$ とするとき $\\overrightarrow{\\mathrm{OP}}$ を求めよ。\n**解き方** $\\overrightarrow{\\mathrm{OP}}=(1-s)\\vec a+\\dfrac{s}{3}\\vec b=\\dfrac{u}{2}\\vec a+(1-u)\\vec b$。係数を比べて $s=\\dfrac35,\\ u=\\dfrac45$ より $\\overrightarrow{\\mathrm{OP}}=\\dfrac25\\vec a+\\dfrac15\\vec b$。\n\n### 5. 空間ベクトル\n点 $\\mathrm{P}$ が平面 $\\mathrm{ABC}$ 上にある条件は、$\\overrightarrow{\\mathrm{OP}}=s\\vec a+t\\vec b+u\\vec c$ と表したとき **$s+t+u=1$** です。\n\n## よくある誤り\n- 内分・外分の係数を逆に掛ける\n- $|2\\vec a-\\vec b|^2$ の展開で係数 $4$ を $2$ にする\n- 大きさの式でルートを付け忘れる\n\n## 共通テストでの問われ方\n誘導に従って交点や垂線の足の位置ベクトルを求め、係数比較や内積 $0$ の条件で文字を決める問題が中心です。\n"};
+  var WORDS = [];
+
+  var els = {};
+  ["unit-groups","selected-unit-box","selected-unit-label","selected-unit-count",
+   "btn-make-quiz","btn-view-guide",
+   "error-banner","error-text","error-close",
+   "view-setup","view-quiz","view-result","view-guide","view-stats",
+   "quiz-count","quiz-score","quiz-unit","quiz-dots","quiz-prompt","quiz-question","quiz-code","quiz-source","quiz-choices",
+   "quiz-feedback","feedback-speak","feedback-sentence","btn-speak","btn-speak-slow","feedback-verdict","feedback-head","feedback-explanation","feedback-translation","feedback-translation-text","feedback-meta",
+   "btn-next-question",
+   "result-frac","result-message","btn-retry-quiz","btn-new-quiz","btn-guide-from-result","btn-change-unit",
+   "guide-content","btn-guide-back","btn-guide-quiz",
+   "stats-body","btn-stats","btn-stats-back","btn-stats-reset","btn-stats-from-result",
+   "btn-wrongbox","btn-wrong-only","range-from","range-to","btn-range"
+  ].forEach(function(id){ els[id.replace(/-([a-z])/g, function(_,c){return c.toUpperCase();})] = document.getElementById(id); });
+
+  var SET_SIZE = 10;
+  var quizData = [];
+  var currentIndex = 0;
+  var score = 0;
+  var results = [];
+  var selectedUnit = null;
+  var isWrongReview = false;
+
+  // 問題文と正解から安定したIDを作る（データの並び順が変わってもずれない）
+  function qid(text){
+    var h = 5381, s = String(text);
+    for(var i=0;i<s.length;i++){ h = ((h*33) ^ s.charCodeAt(i)) >>> 0; }
+    return h.toString(36);
+  }
+  var QID_MAP = {};
+  POOL.forEach(function(q){
+    q.id = qid(q.q + "|" + q.c[q.a]);
+    QID_MAP[q.id] = q;
+  });
+
+  // ===================== 学習記録（この端末のブラウザ内だけに保存） =====================
+  var RECENT_MAX = 60;
+  var DAYS_MAX  = 400;
+
+  function emptyStore(){ return { units:{}, wrong:[], recent:{}, days:[] }; }
+
+  var store = (function(){
+    try{
+      var raw = window.localStorage.getItem(CONFIG.storeKey);
+      if(!raw) return emptyStore();
+      var o = JSON.parse(raw);
+      return {
+        units:  o.units  || {},
+        wrong:  Array.isArray(o.wrong) ? o.wrong : [],
+        recent: o.recent || {},
+        days:   o.days   || []
+      };
+    }catch(e){ return emptyStore(); }
+  })();
+
+  var storageOK = true;
+  function saveStore(){
+    try{ window.localStorage.setItem(CONFIG.storeKey, JSON.stringify(store)); }
+    catch(e){ storageOK = false; }
+  }
+
+  function rangeUnit(from, to){
+    return { id: "r" + from + "-" + to, label: "No." + from + "〜" + to, from: from, to: to };
+  }
+
+  function findUnit(uid){
+    var found = null;
+    UNITS.forEach(function(g){
+      g.items.forEach(function(it){ if(it.id === uid) found = it; });
+    });
+    if(!found){
+      var m = /^r(\d+)-(\d+)$/.exec(uid);
+      if(m) found = rangeUnit(+m[1], +m[2]);
+    }
+    return found;
+  }
+  function unitLabelOf(uid){
+    var u = findUnit(uid);
+    return u ? u.label : uid;
+  }
+
+  function poolOf(unit){
+    if(unit.from){
+      return POOL.filter(function(q){ return q.no >= unit.from && q.no <= unit.to; });
+    }
+    return POOL.filter(function(q){ return q.g === unit.id; });
+  }
+
+  function todayKey(){
+    var d = new Date();
+    function p(n){ return (n<10?"0":"") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+
+  function recordAnswer(id, isCorrect){
+    var at = store.wrong.indexOf(id);
+    if(isCorrect){
+      if(at >= 0) store.wrong.splice(at, 1);   // 正解したら苦手ボックスから外す
+    } else if(at < 0){
+      store.wrong.push(id);
+    }
+  }
+
+  function recordQuizFinished(unitId, asked, correct){
+    var u = store.units[unitId] || { attempts:0, asked:0, correct:0, last:"" };
+    u.attempts += 1;
+    u.asked    += asked;
+    u.correct  += correct;
+    u.last      = todayKey();
+    store.units[unitId] = u;
+    if(store.days.indexOf(u.last) < 0){
+      store.days.push(u.last);
+      if(store.days.length > DAYS_MAX) store.days = store.days.slice(-DAYS_MAX);
+    }
+    saveStore();
+  }
+
+  function rememberAsked(unitId, questions){
+    var seen = store.recent[unitId] || [];
+    questions.forEach(function(q){
+      var at = seen.indexOf(q.id);
+      if(at >= 0) seen.splice(at, 1);
+      seen.push(q.id);
+    });
+    if(seen.length > RECENT_MAX) seen = seen.slice(-RECENT_MAX);
+    store.recent[unitId] = seen;
+    saveStore();
+  }
+
+  function wrongBoxQuestions(limit){
+    var out = [];
+    store.wrong.forEach(function(id){ if(QID_MAP[id]) out.push(QID_MAP[id]); });
+    return shuffleArray(out).slice(0, limit || SET_SIZE);
+  }
+  function wrongBoxCount(){
+    return store.wrong.filter(function(id){ return QID_MAP[id]; }).length;
+  }
+
+  function switchView(name){
+    ["setup","quiz","result","guide","stats"].forEach(function(v){
+      els["view"+v[0].toUpperCase()+v.slice(1)].hidden = (v !== name);
+    });
+    if(name !== "quiz") stopSpeaking();
+    window.scrollTo(0, 0);
+  }
+
+  function showError(msg){
+    els.errorText.textContent = msg;
+    els.errorBanner.hidden = false;
+  }
+  function clearError(){ els.errorBanner.hidden = true; }
+  els.errorClose.addEventListener("click", clearError);
+
+  function escapeHTML(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+  // $...$ を数式として組む（KaTeX が読めないときは元の文字のまま）
+  function typeset(el){
+    try{
+      if(el && window.renderMathInElement){
+        window.renderMathInElement(el, {
+          delimiters: [{left:"$$", right:"$$", display:true}, {left:"$", right:"$", display:false}],
+          throwOnError: false
+        });
+      }
+    }catch(e){}
+  }
+
+  // 《》で囲んだ部分を傍線にする
+  function markup(s){
+    return escapeHTML(s).replace(/《(.+?)》/g, '<span class="bosen">$1</span>');
+  }
+
+  // ---- 単元選び ----
+  function renderUnitGroups(){
+    els.unitGroups.innerHTML = "";
+    UNITS.forEach(function(group){
+      var wrap = document.createElement("div");
+      wrap.className = "unit-group";
+      var h3 = document.createElement("h3");
+      h3.textContent = group.chapter;
+      wrap.appendChild(h3);
+      var chips = document.createElement("div");
+      chips.className = "chips";
+      group.items.forEach(function(item){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = item.label;
+        btn.dataset.unitId = item.id;
+        btn.addEventListener("click", function(){ selectUnit(item); });
+        chips.appendChild(btn);
+      });
+      wrap.appendChild(chips);
+      els.unitGroups.appendChild(wrap);
+    });
+  }
+  renderUnitGroups();
+
+  function selectUnit(item){
+    selectedUnit = item;
+    Array.prototype.forEach.call(els.unitGroups.querySelectorAll(".chip"), function(chip){
+      chip.classList.toggle("active", chip.dataset.unitId === item.id);
+    });
+    els.selectedUnitLabel.textContent = item.label + (item.hint ? "（" + item.hint + "）" : "");
+    els.selectedUnitCount.textContent = " 全" + poolOf(item).length + "問";
+    els.selectedUnitBox.hidden = false;
+    els.btnMakeQuiz.disabled = false;
+    els.btnViewGuide.disabled = false;
+    clearError();
+  }
+
+  if(els.btnRange){
+    els.btnRange.addEventListener("click", function(){
+      var a = parseInt(els.rangeFrom.value, 10), b = parseInt(els.rangeTo.value, 10);
+      if(isNaN(a) || isNaN(b)){ showError("はじめとおわりの番号を数字で入れてください。"); return; }
+      if(a > b){ var t = a; a = b; b = t; }
+      a = Math.max(1, a); b = Math.min(CONFIG.maxNo, b);
+      var u = rangeUnit(a, b);
+      if(!poolOf(u).length){ showError("No." + a + "〜" + b + " には問題がありません。"); return; }
+      els.rangeFrom.value = a; els.rangeTo.value = b;
+      selectUnit(u);
+      els.selectedUnitBox.scrollIntoView({ block:"nearest" });
+    });
+  }
+
+  // ---- 出題 ----
+  function shuffleArray(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function shuffleChoices(q){
+    var order = shuffleArray(q.c.map(function(_, i){ return i; }));
+    var copy = {};
+    Object.keys(q).forEach(function(k){ copy[k] = q[k]; });
+    copy.c = order.map(function(i){ return q.c[i]; });
+    copy.a = order.indexOf(q.a);
+    return copy;
+  }
+
+  // 同じ語が1セットに重ならないように選ぶ（足りなければ重ねる）
+  function pickDistinct(list, n){
+    var used = {}, out = [], rest = [];
+    list.forEach(function(q){
+      if(out.length >= n){ return; }
+      if(q.w && used[q.w]){ rest.push(q); return; }
+      if(q.w) used[q.w] = true;
+      out.push(q);
+    });
+    return out.concat(rest).slice(0, n);
+  }
+
+  function pickQuizForUnit(unit){
+    var pool = poolOf(unit);
+    if(!pool.length) return null;
+    // 直近に出した問題をいったん後回しにして、同じ問題の再出現を減らす
+    var seen = store.recent[unit.id] || [];
+    var fresh = pool.filter(function(q){ return seen.indexOf(q.id) < 0; });
+    var picked;
+    if(fresh.length >= SET_SIZE){
+      picked = pickDistinct(shuffleArray(fresh), SET_SIZE);
+    } else {
+      // 未出題が足りなくなったら一巡したとみなし、記憶を流して全体から選び直す
+      picked = pickDistinct(shuffleArray(fresh).concat(
+        shuffleArray(pool.filter(function(q){ return fresh.indexOf(q) < 0; }))
+      ), SET_SIZE);
+      store.recent[unit.id] = [];
+    }
+    rememberAsked(unit.id, picked);
+    return picked.map(shuffleChoices);
+  }
+
+  function beginQuiz(questions, title){
+    quizData = questions;
+    currentIndex = 0; score = 0; results = [];
+    renderQuizDots();
+    els.quizUnit.textContent = title;
+    renderQuestion();
+    switchView("quiz");
+  }
+
+  function startQuizWith(questions, title){
+    if(!questions || !questions.length) return false;
+    isWrongReview = true;
+    beginQuiz(questions.map(shuffleChoices), title);
+    return true;
+  }
+
+  function startQuiz(){
+    clearError();
+    if(!selectedUnit) return;
+    isWrongReview = false;
+    var qs = pickQuizForUnit(selectedUnit);
+    if(!qs){
+      showError("「" + selectedUnit.label + "」の問題は準備中です。別の単元をお試しください。");
+      switchView("setup");
+      return;
+    }
+    beginQuiz(qs, CONFIG.unitWord + ": " + selectedUnit.label);
+  }
+
+  function renderQuizDots(){
+    els.quizDots.innerHTML = "";
+    quizData.forEach(function(){ els.quizDots.appendChild(document.createElement("span")); });
+    updateDots();
+  }
+  function updateDots(){
+    var dots = els.quizDots.children;
+    for(var i=0;i<dots.length;i++){
+      dots[i].className = "";
+      if(results[i] === "correct") dots[i].classList.add("done-correct");
+      else if(results[i] === "wrong") dots[i].classList.add("done-wrong");
+      else if(i === currentIndex) dots[i].classList.add("current");
+    }
+  }
+
+  // ---- 英語 ----
+  function isEnglish(s){
+    return false;
+    var t = String(s || "").replace(/[\s\d\p{P}《》]/gu, "");
+    if(!t) return false;
+    var ascii = t.replace(/[^A-Za-z]/g, "").length;
+    return ascii / t.length > 0.6;
+  }
+  var canSpeak = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  var enVoice = null;
+  function pickVoice(){
+    if(!canSpeak) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    var en = vs.filter(function(v){ return /^en[-_]/i.test(v.lang); });
+    var pref = function(re){ return en.filter(function(v){ return re.test(v.lang); }); };
+    var us = pref(/US/i), gb = pref(/GB/i);
+    var cand = us.length ? us : (gb.length ? gb : en);
+    // 高品質な音声（Enhanced / Premium / Google / Natural）を優先
+    enVoice = cand.filter(function(v){ return /enhanced|premium|natural|google|samantha/i.test(v.name); })[0] || cand[0] || null;
+  }
+  if(canSpeak){
+    pickVoice();
+    if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
+  }
+  function stopSpeaking(){
+    if(!canSpeak) return;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    if(els.btnSpeak){ els.btnSpeak.setAttribute("aria-pressed","false"); els.btnSpeakSlow.setAttribute("aria-pressed","false"); }
+  }
+  function speak(text, rate, btn){
+    if(!canSpeak || !text) return;
+    stopSpeaking();
+    // 長い文で読み上げが途中で止まるブラウザがあるので、文ごとに分けて順に読む
+    var parts = String(text).match(/[^.!?]+[.!?]*["')]*\s*/g) || [text];
+    btn.setAttribute("aria-pressed","true");
+    parts.forEach(function(part, i){
+      var u = new SpeechSynthesisUtterance(part.trim());
+      u.lang = enVoice ? enVoice.lang : "en-US";
+      if(enVoice) u.voice = enVoice;
+      u.rate = rate;
+      if(i === parts.length-1){ u.onend = u.onerror = function(){ btn.setAttribute("aria-pressed","false"); }; }
+      window.speechSynthesis.speak(u);
+    });
+  }
+  els.btnSpeak.addEventListener("click", function(){ speak(quizData[currentIndex].en, 0.95, els.btnSpeak); });
+  els.btnSpeakSlow.addEventListener("click", function(){ speak(quizData[currentIndex].en, 0.7, els.btnSpeakSlow); });
+
+  function renderQuestion(){
+    var q = quizData[currentIndex];
+    els.quizCount.textContent = "問 " + (currentIndex+1) + " / " + quizData.length;
+    els.quizScore.textContent = "正解 " + score;
+    els.quizPrompt.textContent = q.p || "";
+    els.quizPrompt.hidden = !q.p;
+    els.quizQuestion.innerHTML = markup(q.q);
+    els.quizQuestion.lang = isEnglish(q.q) ? "en" : "ja";
+    stopSpeaking();
+    els.quizQuestion.classList.toggle("big", !!q.big);
+    els.quizCode.textContent = q.k || "";
+    els.quizCode.hidden = !q.k;
+    els.quizSource.textContent = q.s || "";
+    els.quizSource.hidden = !q.s;
+    els.quizFeedback.hidden = true;
+    els.btnNextQuestion.hidden = true;
+    updateDots();
+
+    els.quizChoices.innerHTML = "";
+    var letters = ["A","B","C","D","E","F"];
+    q.c.forEach(function(choiceText, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.innerHTML = '<span class="badge">' + letters[idx] + '</span><span></span>';
+      var label = btn.querySelector("span:last-child");
+      label.textContent = choiceText;
+      if(isEnglish(choiceText)){ label.className = "en"; label.lang = "en"; }
+      btn.addEventListener("click", function(){ onChoose(idx); });
+      els.quizChoices.appendChild(btn);
+    });
+    typeset(els.quizPrompt);
+    typeset(els.quizQuestion);
+    typeset(els.quizChoices);
+  }
+
+  function onChoose(idx){
+    var q = quizData[currentIndex];
+    var buttons = els.quizChoices.querySelectorAll(".choice");
+    Array.prototype.forEach.call(buttons, function(b){ b.disabled = true; });
+
+    var isCorrect = (idx === q.a);
+    buttons[idx].classList.add(isCorrect ? "correct" : "incorrect");
+    if(!isCorrect) buttons[q.a].classList.add("correct");
+
+    if(isCorrect) score++;
+    results[currentIndex] = isCorrect ? "correct" : "wrong";
+    recordAnswer(q.id, isCorrect);
+    saveStore();
+    updateDots();
+    els.quizScore.textContent = "正解 " + score;
+
+    els.feedbackVerdict.textContent = isCorrect ? "○ 正解！" : "× 残念、不正解";
+    els.feedbackVerdict.className = "verdict " + (isCorrect ? "correct" : "incorrect");
+    els.feedbackHead.textContent = q.h || "";
+    els.feedbackHead.hidden = !q.h;
+    els.feedbackExplanation.textContent = q.e || "";
+    els.feedbackSentence.textContent = q.en || "";
+    els.feedbackSpeak.hidden = !q.en;
+    els.btnSpeak.hidden = els.btnSpeakSlow.hidden = !canSpeak;
+    if(q.t){
+      els.feedbackTranslationText.innerHTML = markup(q.t);
+      els.feedbackTranslation.hidden = false;
+    } else {
+      els.feedbackTranslation.hidden = true;
+    }
+    els.feedbackMeta.textContent = q.m || "";
+    els.feedbackMeta.hidden = !q.m;
+    els.quizFeedback.hidden = false;
+    typeset(els.quizFeedback);
+    els.btnNextQuestion.hidden = false;
+    els.btnNextQuestion.textContent = (currentIndex === quizData.length-1) ? "結果を見る" : "次の問題へ";
+    // 解説とボタンが画面の外に出ないように寄せる
+    try{
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.btnNextQuestion.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
+    }catch(e){
+      els.btnNextQuestion.scrollIntoView(false);
+    }
+  }
+
+  els.btnNextQuestion.addEventListener("click", function(){
+    if(currentIndex < quizData.length-1){
+      currentIndex++;
+      renderQuestion();
+      els.quizCount.scrollIntoView({ block: "nearest" });
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult(){
+    var total = quizData.length;
+    els.resultFrac.textContent = score + "/" + total;
+    var ratio = score/total;
+    var msg;
+    if(score === total) msg = "満点です！お見事な出来栄え。もう一つ別の範囲にも挑戦してみましょう。";
+    else if(ratio >= 0.7) msg = "よくできました。間違えた問題の解説を読み返して、仕上げていきましょう。";
+    else if(ratio >= 0.4) msg = "もう少しです。解説を読み直して、同じ範囲にもう一度挑戦してみましょう。";
+    else msg = CONFIG.lowScoreMessage;
+    els.resultMessage.textContent = msg;
+
+    if(selectedUnit && !isWrongReview){
+      recordQuizFinished(selectedUnit.id, total, score);
+    } else {
+      saveStore();
+    }
+
+    var wrongCount = results.filter(function(r){ return r === "wrong"; }).length;
+    els.btnWrongOnly.hidden = (wrongCount === 0);
+    if(wrongCount) els.btnWrongOnly.textContent = "間違えた" + wrongCount + "問だけもう一度";
+    els.btnGuideFromResult.hidden = !selectedUnit || isWrongReview;
+    els.btnNewQuiz.hidden = !selectedUnit || isWrongReview;
+
+    switchView("result");
+  }
+
+  els.btnRetryQuiz.addEventListener("click", function(){
+    beginQuiz(quizData.map(shuffleChoices), els.quizUnit.textContent);
+  });
+  els.btnNewQuiz.addEventListener("click", function(){ startQuiz(); });
+  els.btnChangeUnit.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnGuideFromResult.addEventListener("click", function(){ showGuide(); });
+  els.btnGuideBack.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnGuideQuiz.addEventListener("click", function(){ startQuiz(); });
+
+  // ---- 学習ガイド / 単語一覧 ----
+  function renderMarkdown(text){
+    // Markdown の変換で数式の \\ や _ が崩れないよう、数式をいったん退避する
+    var math = [];
+    var safe = String(text).replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, function(m){
+      math.push(m); return "@@MATH" + (math.length-1) + "@@";
+    });
+    try{
+      if(window.marked && typeof window.marked.parse === "function"){
+        return window.marked.parse(safe).replace(/@@MATH(\d+)@@/g, function(_, i){ return escapeHTML(math[+i]); });
+      }
+    }catch(e){}
+    return escapeHTML(text).replace(/\n/g, "<br>");
+  }
+
+  function wordListHTML(unit){
+    var rows = WORDS.filter(function(w){
+      return unit.from ? (w.no >= unit.from && w.no <= unit.to) : w.g === unit.id;
+    });
+    if(!rows.length) return "";
+    var html = '<h2>' + escapeHTML(unit.label) + ' の語</h2>'
+             + '<div style="overflow-x:auto"><table class="word-table"><thead><tr>'
+             + '<th>' + (unit.from ? "No." : "頁") + '</th><th>語</th><th>意味</th></tr></thead><tbody>';
+    rows.forEach(function(w){
+      html += '<tr><td class="no">' + (unit.from ? w.no : "p." + w.pg) + '</td>'
+           +  '<td class="w"><span lang="en">' + escapeHTML(w.w) + '</span>'
+           +  (canSpeak ? ' <button type="button" class="speak-mini" data-say="' + escapeHTML(w.w) + '" aria-label="' + escapeHTML(w.w) + ' の発音を聞く">🔊</button>' : '')
+           +  (w.k ? '<small>' + escapeHTML(w.k) + (w.h ? "・" + escapeHTML(w.h) : "") + '</small>' : "") + '</td>'
+           +  '<td>' + escapeHTML(w.m) + (unit.from && w.pg ? ' <span style="color:var(--ink-soft);font-size:.78rem">p.' + w.pg + '</span>' : "") + '</td></tr>';
+    });
+    return html + '</tbody></table></div>';
+  }
+
+  els.guideContent.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".speak-mini") : null;
+    if(b) speak(b.getAttribute("data-say"), 0.85, b);
+  });
+
+  function showGuide(){
+    clearError();
+    if(!selectedUnit) return;
+    var html = GUIDES[selectedUnit.id] ? renderMarkdown(GUIDES[selectedUnit.id]) : wordListHTML(selectedUnit);
+    els.guideContent.innerHTML = html || "<p>「" + escapeHTML(selectedUnit.label) + "」のガイドは準備中です。</p>";
+    typeset(els.guideContent);
+    switchView("guide");
+  }
+
+  // ===================== 記録画面 =====================
+  function pct(n, d){ return d ? Math.round(n / d * 100) : 0; }
+
+  function dayKey(d){
+    function p(x){ return (x<10?"0":"") + x; }
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+  function streakDays(){
+    if(!store.days.length) return 0;
+    var set = {};
+    store.days.forEach(function(d){ set[d] = true; });
+    var n = 0, cur = new Date();
+    if(!set[dayKey(cur)]) cur.setDate(cur.getDate() - 1);   // 今日まだなら昨日から数える
+    while(set[dayKey(cur)]){ n++; cur.setDate(cur.getDate() - 1); }
+    return n;
+  }
+
+  function calendarHTML(){
+    var now = new Date();
+    var year = now.getFullYear(), month = now.getMonth();
+    var first = new Date(year, month, 1).getDay();
+    var last = new Date(year, month+1, 0).getDate();
+    var set = {};
+    store.days.forEach(function(d){ set[d] = true; });
+    var html = '<div class="cal">';
+    ["日","月","火","水","木","金","土"].forEach(function(w){ html += '<span class="head">' + w + '</span>'; });
+    for(var i=0;i<first;i++) html += '<span></span>';
+    for(var d=1; d<=last; d++){
+      var cls = [];
+      if(set[dayKey(new Date(year, month, d))]) cls.push("on");
+      if(d === now.getDate()) cls.push("today");
+      html += '<span class="' + cls.join(" ") + '">' + d + '</span>';
+    }
+    return html + '</div>';
+  }
+
+  function renderStats(){
+    var uids = Object.keys(store.units);
+    var totalAttempts = 0, totalAsked = 0, totalCorrect = 0;
+    uids.forEach(function(u){
+      totalAttempts += store.units[u].attempts;
+      totalAsked    += store.units[u].asked;
+      totalCorrect  += store.units[u].correct;
+    });
+
+    var html = "";
+    if(!storageOK){
+      html += '<p class="stats-empty">このブラウザでは記録を保存できない設定になっています（プライベートモードなど）。'
+           +  'その場合でも、いま解いている分の「間違えた問題だけもう一度」は使えます。</p>';
+    }
+    if(!totalAttempts){
+      html += '<p class="stats-empty">まだ記録がありません。範囲を選んで10問解くと、ここに正答率と学習した日が残ります。</p>';
+      els.statsBody.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="stat-grid">'
+         +  '<div class="stat-tile"><span class="k">挑戦した回数</span><span class="v">' + totalAttempts + '<small>回</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">解いた問題</span><span class="v">' + totalAsked + '<small>問</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">通算の正答率</span><span class="v">' + pct(totalCorrect, totalAsked) + '<small>%</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">連続学習日数</span><span class="v">' + streakDays() + '<small>日</small></span></div>'
+         +  '</div>';
+
+    var wn = wrongBoxCount();
+    html += '<div class="stats-section-title">苦手ボックス</div>';
+    if(wn){
+      html += '<div class="wrongbox-line"><span>間違えたまま正解していない問題が <strong>' + wn + '問</strong> あります。</span>'
+           +  '<button type="button" class="btn btn-primary" id="btn-wrongbox-2">ここから10問解く</button></div>';
+    } else {
+      html += '<p class="stats-empty">いまは空です。間違えた問題がここにたまり、正解すると消えます。</p>';
+    }
+
+    uids.sort(function(a,b){
+      return pct(store.units[a].correct, store.units[a].asked) - pct(store.units[b].correct, store.units[b].asked);
+    });
+    html += '<div class="stats-section-title">' + CONFIG.unitWord + 'ごとの成績（正答率の低い順）</div>';
+    html += '<div style="overflow-x:auto"><table class="stat-table"><thead><tr>'
+         +  '<th>' + CONFIG.unitWord + '</th><th class="num">挑戦</th><th class="num">正答率</th><th style="width:90px"></th><th class="num">最終</th>'
+         +  '</tr></thead><tbody>';
+    uids.forEach(function(uid){
+      var u = store.units[uid];
+      var r = pct(u.correct, u.asked);
+      var cls = r < 50 ? "low" : (r < 80 ? "mid" : "");
+      html += '<tr><td>' + escapeHTML(unitLabelOf(uid)) + '</td>'
+           +  '<td class="num">' + u.attempts + '回</td>'
+           +  '<td class="num">' + r + '%</td>'
+           +  '<td><span class="rate-bar"><i class="' + cls + '" style="width:' + r + '%"></i></span></td>'
+           +  '<td class="num">' + (u.last || "-").slice(5).replace("-", "/") + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="stats-section-title">今月の学習した日</div>' + calendarHTML();
+
+    els.statsBody.innerHTML = html;
+    var btn2 = document.getElementById("btn-wrongbox-2");
+    if(btn2) btn2.addEventListener("click", openWrongBox);
+  }
+
+  function openWrongBox(){
+    clearError();
+    var qs = wrongBoxQuestions(SET_SIZE);
+    if(!qs.length){
+      showError("苦手ボックスは空です。まずは範囲を選んで挑戦してみましょう。");
+      switchView("setup");
+      return;
+    }
+    startQuizWith(qs, "苦手ボックス(" + qs.length + "問)");
+  }
+
+  function showStats(){ clearError(); renderStats(); switchView("stats"); }
+
+  els.btnStats.addEventListener("click", showStats);
+  els.btnStatsFromResult.addEventListener("click", showStats);
+  els.btnStatsBack.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnWrongbox.addEventListener("click", openWrongBox);
+
+  els.btnStatsReset.addEventListener("click", function(){
+    if(!window.confirm("これまでの記録と苦手ボックスをすべて消します。よろしいですか？")) return;
+    store = emptyStore();
+    try{ window.localStorage.removeItem(CONFIG.storeKey); }catch(e){}
+    renderStats();
+  });
+
+  els.btnWrongOnly.addEventListener("click", function(){
+    var wrong = quizData.filter(function(_, i){ return results[i] === "wrong"; });
+    if(!wrong.length) return;
+    startQuizWith(wrong, "間違えた問題の解き直し(" + wrong.length + "問)");
+  });
+
+  function refreshWrongBoxButton(){
+    var n = wrongBoxCount();
+    els.btnWrongbox.textContent = n ? ("苦手ボックスから10問(" + n + "問たまっています)") : "苦手ボックスから10問";
+    els.btnWrongbox.disabled = (n === 0);
+  }
+  refreshWrongBoxButton();
+
+  els.btnMakeQuiz.addEventListener("click", function(){ startQuiz(); });
+  els.btnViewGuide.addEventListener("click", function(){ showGuide(); });
+})();
+</script>
+</body>
+</html>
